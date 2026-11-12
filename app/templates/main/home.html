@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Machine Learning Car Diagnosis System | Ford Cambodia</title>
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='images/ford-logo.png') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #061b52;
+        --navy2: #0a2a7a;
+        --blue: #1352d8;
+        --sky: #eaf1ff;
+        --ink: #14224a;
+        --muted: #5a6890;
+        --line: #dbe5fb;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Poppins, "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background: #f6f9ff;
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 20px;
+        font:
+          600 14px Poppins,
+          sans-serif;
+        cursor: pointer;
+        background: var(--blue);
+        color: #fff;
+      }
+      .btn:hover {
+        background: #0e43b8;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid var(--blue);
+        color: var(--blue);
+      }
+      .btn.ghost:hover {
+        background: var(--sky);
+      }
+      .btn.dark {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #7fb0ff;
+        outline-offset: 2px;
+      }
+      h2.title {
+        text-align: center;
+        color: var(--navy2);
+        font-size: 26px;
+        margin-bottom: 4px;
+      }
+      p.sub {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      /* top bar + nav */
+      .topbar {
+        background: var(--navy);
+        color: #cfe0ff;
+        font-size: 12px;
+      }
+      .topbar .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .topbar span {
+        margin-right: 20px;
+      }
+      nav.main {
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(6, 27, 82, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      nav.main .wrap {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        height: 68px;
+      }
+      .logo {
+        display: block;
+        line-height: 0;
+      }
+      .logo img {
+        height: 46px;
+        width: auto;
+        display: block;
+      }
+      .links {
+        display: flex;
+        gap: 22px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-left: 12px;
+        flex: 1;
+      }
+      .links a.active {
+        background: var(--blue);
+        color: #fff;
+        padding: 7px 14px;
+        border-radius: 8px;
+      }
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .nav-actions .btn {
+        padding: 8px 16px;
+      }
+
+      /* hero */
+      .hero {
+        background: radial-gradient(
+          circle at 78% 40%,
+          #1d52c8 0,
+          #0a2a7a 40%,
+          #061b52 100%
+        );
+        color: #fff;
+        padding: 56px 0 110px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 46px;
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
+      .hero h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+      .hero h3 b {
+        color: #5aa2ff;
+      }
+      .hero p {
+        color: #cfe0ff;
+        max-width: 420px;
+        margin-bottom: 22px;
+      }
+      .hero .cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .trust {
+        display: flex;
+        gap: 28px;
+        margin-top: 30px;
+        font-size: 12px;
+        color: #cfe0ff;
+        flex-wrap: wrap;
+      }
+      .trust div {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .trust i {
+        font-style: normal;
+        font-size: 22px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+      }
+      .hero-car {
+        width: 100%;
+        display: block;
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+
+      /* quick diagnosis */
+      .quick {
+        margin-top: -70px;
+        position: relative;
+        z-index: 5;
+      }
+      .quick .card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(6, 27, 82, 0.15);
+        padding: 22px 26px;
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+      .quick .thumb {
+        height: 110px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .quick .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .quick h2 {
+        font-size: 20px;
+        color: var(--navy2);
+      }
+      .quick .head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .quick small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .badge {
+        background: var(--sky);
+        color: var(--blue);
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .quick form {
+        display: grid;
+        grid-template-columns: 1fr 0.7fr 1.6fr auto;
+        gap: 14px;
+        align-items: end;
+        margin-top: 12px;
+      }
+      label {
+        font-size: 12px;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 4px;
+      }
+      select,
+      input[type="text"],
+      input[type="email"] {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font:
+          14px Poppins,
+          sans-serif;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      /* ml result + pipeline */
+      [hidden] {
+        display: none !important;
+      }
+      .result {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(6, 27, 82, 0.12);
+        padding: 20px 24px;
+        margin-top: 18px;
+      }
+      .result h3 {
+        color: var(--navy2);
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      .bar {
+        margin-bottom: 14px;
+      }
+      .bar .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .track {
+        background: var(--sky);
+        height: 10px;
+        border-radius: 6px;
+        margin: 6px 0;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: var(--blue);
+        border-radius: 6px;
+      }
+      .bar small,
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+        display: block;
+      }
+      .note {
+        margin-top: 8px;
+      }
+      .mlsec {
+        padding: 10px 0 30px;
+      }
+      .pipe {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .pipe div {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .pipe b {
+        display: block;
+        color: var(--navy2);
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      @media (max-width: 960px) {
+        .pipe {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .pipe {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* features */
+      .features {
+        padding: 46px 0 36px;
+      }
+      .grid4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .feat {
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
+        display: flex;
+        gap: 14px;
+      }
+      .feat .ic {
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--blue);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+      .feat h4 {
+        color: var(--navy2);
+        font-size: 16px;
+      }
+      .feat p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 2px 0 8px;
+      }
+      .feat a {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* why ford */
+      .why {
+        background: linear-gradient(90deg, #061b52, #0d3aa0);
+        color: #fff;
+        padding: 34px 0;
+      }
+      .why .wrap {
+        display: grid;
+        grid-template-columns: 1.2fr 0.9fr 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .why h2 {
+        font-size: 28px;
+      }
+      .why h4 {
+        margin: 4px 0 10px;
+      }
+      .why h4 b {
+        color: #5aa2ff;
+      }
+      .why p {
+        color: #cfe0ff;
+        font-size: 14px;
+      }
+      .why ul {
+        list-style: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.25);
+        padding-left: 24px;
+        font-size: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .why li:before {
+        content: "\2714";
+        color: #5aa2ff;
+        margin-right: 10px;
+      }
+      .why .story {
+        min-height: 130px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+      }
+
+      /* how it works */
+      .how {
+        padding: 40px 0 20px;
+      }
+      .how .wrap {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 6px;
+      }
+      .step {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 10px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy2);
+        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
+      }
+      .step span {
+        display: block;
+        font-size: 30px;
+      }
+      .step em {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font: 600 12px Poppins;
+        margin-bottom: 6px;
+      }
+      .support {
+        background: linear-gradient(135deg, #0a2a7a, #061b52);
+        color: #fff;
+        border-radius: 14px;
+        padding: 26px;
+      }
+      .support h3 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .support p {
+        color: #cfe0ff;
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      /* models */
+      .models {
+        padding: 20px 0;
+      }
+      .models h3 {
+        color: var(--navy2);
+        font-size: 20px;
+      }
+      .models small {
+        color: var(--muted);
+      }
+      .mgrid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
+      }
+      .model {
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .model div {
+        height: 74px;
+        display: grid;
+        place-items: center;
+        font-size: 44px;
+      }
+      .model img {
+        max-width: 100%;
+        max-height: 74px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      /* reviews + map */
+      .two {
+        padding: 10px 0 34px;
+      }
+      .two .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .panel {
+        background: #fff;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
+        min-height: 190px;
+      }
+      .panel h3 {
+        color: var(--navy2);
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      .quote {
+        font-size: 15px;
+        max-width: 340px;
+        margin-bottom: 16px;
+      }
+      .person {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .person i {
+        font-style: normal;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--sky);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+      .person small {
+        color: var(--muted);
+        display: block;
+      }
+      .map {
+        background: linear-gradient(135deg, #e7f0ff, #c9dcfb);
+      }
+
+      /* newsletter + footer */
+      .news {
+        background: linear-gradient(90deg, #0a2a7a, #1352d8);
+        color: #fff;
+        padding: 22px 0;
+      }
+      .news .wrap {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      .news h3 {
+        font-size: 18px;
+      }
+      .news p {
+        font-size: 13px;
+        color: #cfe0ff;
+      }
+      .news form {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        min-width: 260px;
+        max-width: 620px;
+        margin-left: auto;
+      }
+      .news .btn {
+        background: var(--blue);
+        border: 1px solid #6aa0ff;
+      }
+      footer {
+        background: var(--navy);
+        color: #cfe0ff;
+        padding: 34px 0 16px;
+        font-size: 13px;
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr 1fr 1.3fr;
+        gap: 24px;
+      }
+      footer h5 {
+        color: #fff;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      footer li {
+        list-style: none;
+        margin-bottom: 6px;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      .copy {
+        text-align: right;
+        margin-top: 26px;
+        font-size: 12px;
+        color: #8fa6d8;
+      }
+      .social {
+        display: flex;
+        gap: 10px;
+      }
+      .social span {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        display: grid;
+        place-items: center;
+      }
+
+      @media (max-width: 960px) {
+        .links {
+          display: none;
+        }
+        .hero .wrap,
+        .how .wrap,
+        .two .wrap,
+        .why .wrap {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 36px;
+        }
+        .grid4 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .mgrid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .quick .card {
+          grid-template-columns: 1fr;
+        }
+        .quick .thumb {
+          display: none;
+        }
+        .quick form {
+          grid-template-columns: 1fr 1fr;
+        }
+        footer .wrap {
+          grid-template-columns: 1fr 1fr;
+        }
+        .why ul {
+          border: 0;
+          padding: 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .grid4,
+        .steps,
+        .quick form {
+          grid-template-columns: 1fr;
+        }
+        .mgrid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .topbar .wrap > div:last-child {
+          display: none;
+        }
+        .news form {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap">
+        <div>
+          <span>&#128222; +855 23 888 000</span
+          ><span>&#9993; info@fordcambodia.com</span
+          ><span>&#128205; Phnom Penh, Cambodia</span>
+        </div>
+        <div>Facebook &nbsp;|&nbsp; YouTube &nbsp;|&nbsp; Telegram</div>
+      </div>
+    </div>
+
+    <nav class="main">
+      <div class="wrap">
+        <a class="logo" href="#"
+          ><img
+            src="{{ url_for('static', filename='images/ford-logo.png') }}"
+            alt="Ford"
+        /></a>
+        <div class="links">
+          <a class="active" href="#">&#8962; Home</a>
+          <a href="#diagnosis">Diagnosis &#9662;</a>
+          <a href="#maintenance">Maintenance</a>
+          <a href="#service">Service Centers &#9662;</a>
+          <a href="#about">About &#9662;</a>
+        </div>
+        <div class="nav-actions">
+          <span aria-label="Search">&#128269;</span>
+
+          {% if current_user.is_authenticated %}
+          <a class="btn" href="{{ url_for('inference.infer') }}">
+            Start Diagnosis
+          </a>
+          {% else %}
+          <a class="btn ghost" href="{{ url_for('auth.sign_in') }}"> Login </a>
+
+          <a class="btn" href="{{ url_for('auth.sign_up') }}"> Sign Up </a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Machine Learning<br />Car Diagnosis System</h1>
+          <h3>Drive Smarter. With <b>Machine Learning</b>.</h3>
+          <p>
+            Our model learns from past repair cases to predict the likely cause
+            of your car problem and shows how confident it is.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#diagnosis"
+              >&#128295; Start Diagnosis &rarr;</a
+            >
+            <a class="btn dark" href="#">&#9654; Watch Video</a>
+          </div>
+          <div class="trust">
+            <div><i>&#128737;</i>Trusted by<br />Ford Cambodia</div>
+            <div><i>&#127911;</i>24/7 Support</div>
+            <div><i>&#9881;</i>Keep Your Car<br />Healthier Longer</div>
+          </div>
+        </div>
+        <img
+          class="hero-car"
+          src="{{ url_for('static', filename='images/rapter-3.png') }}"
+          alt="Blue Ford Ranger pickup"
+        />
+      </div>
+    </header>
+
+    <section class="quick" id="diagnosis">
+      <div class="wrap">
+        <div class="card">
+          <div class="thumb">
+            <img
+              src="{{ url_for('static', filename='images/rapter-3.png') }}"
+              alt=""
+            />
+          </div>
+          <div>
+            <div class="head">
+              <div>
+                <h2>Quick ML Diagnosis</h2>
+                <small
+                  >Describe your car symptoms and let our model find possible
+                  causes.</small
+                >
+              </div>
+              <span class="badge">&#10024; Machine Learning</span>
+            </div>
+            <form id="qform" action="/api/predict" method="post">
+              <div>
+                <label for="veh">Your Vehicle</label>
+                <select id="veh" name="vehicle">
+                  <option>Ranger Rapter 3.0L</option>
+                  <option>F-150 Rapter</option>
+                  <option>Ranger Sport 3.0L</option>
+                  <option>Ranger Wildtrak</option>
+                  <option>Ranger Raptor 2.0L</option>
+                  <option>Ranger Sport 2.0L</option>
+                </select>
+              </div>
+              <div>
+                <label for="yr">Year</label>
+                <select id="yr" name="year">
+                  <option>2023</option>
+                  <option>2022</option>
+                  <option>2021</option>
+                  <option>2020</option>
+                  <option>2019</option>
+                </select>
+              </div>
+              <div>
+                <label for="sym">Symptoms (e.g. engine warning light)</label>
+                <input
+                  id="sym"
+                  name="symptoms"
+                  type="text"
+                  placeholder="Enter symptoms..."
+                />
+              </div>
+              <button class="btn" type="submit">&#128269; Analyze Now</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div id="result" class="result" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="features" id="maintenance">
+      <div class="wrap">
+        <h2 class="title">Our Key Features</h2>
+        <p class="sub">
+          Everything you need for a smarter car care experience.
+        </p>
+        <div class="grid4">
+          <div class="feat">
+            <div class="ic">&#129302;</div>
+            <div>
+              <h4>ML Car Diagnosis</h4>
+              <p>
+                Predict likely faults from your symptoms with a trained model.
+              </p>
+              <a href="#">Learn More &rarr;</a>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic">&#128295;</div>
+            <div>
+              <h4>Maintenance Guide</h4>
+              <p>Receive personalized maintenance recommendations.</p>
+              <a href="#">Learn More &rarr;</a>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic">&#128196;</div>
+            <div>
+              <h4>Diagnostic Reports</h4>
+              <p>Download detailed reports in PDF format.</p>
+              <a href="#">Learn More &rarr;</a>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic">&#128205;</div>
+            <div>
+              <h4>Find Service Centers</h4>
+              <p>Locate authorized Ford service centers near you.</p>
+              <a href="#">Learn More &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mlsec" id="ml">
+      <div class="wrap">
+        <h2 class="title">How the Machine Learning Model Works</h2>
+        <p class="sub">
+          It learns patterns from real repair cases instead of following fixed
+          rules only.
+        </p>
+        <div class="pipe">
+          <div>
+            <b>1. Collect cases</b>Symptoms and the confirmed fault from past
+            repairs.
+          </div>
+          <div>
+            <b>2. Extract features</b>Your words are turned into numbers
+            (TF-IDF) the model can compare.
+          </div>
+          <div>
+            <b>3. Train a classifier</b>Logistic Regression learns which words
+            point to which fault.
+          </div>
+          <div>
+            <b>4. Predict with confidence</b>You get the top causes, each with a
+            probability.
+          </div>
+        </div>
+        <p class="note" style="text-align: center">
+          Confidence is the model&rsquo;s estimate, not a guarantee. Always
+          confirm with a qualified technician.
+        </p>
+      </div>
+    </section>
+
+    <section class="why" id="about">
+      <div class="wrap">
+        <div>
+          <h2>Why Choose Ford?</h2>
+          <h4>Built for <b>a</b> Better Tomorrow</h4>
+          <p>
+            Ford combines innovation, performance, and reliability to keep you
+            moving forward with confidence.
+          </p>
+        </div>
+        <ul>
+          <li>Advanced Technology</li>
+          <li>Trusted Quality</li>
+          <li>Wide Service Network</li>
+          <li>Excellent Customer Support</li>
+        </ul>
+        <div class="story">&#9654; Our Story</div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="wrap">
+        <div>
+          <h2 class="title" style="text-align: left">How It Works</h2>
+          <p class="sub" style="text-align: left">
+            Get your car diagnosed in just a few simple steps.
+          </p>
+          <div class="steps">
+            <div class="step">
+              <em>1</em><span>&#128663;</span>Enter Your Vehicle and Symptoms
+            </div>
+            <div class="step">
+              <em>2</em><span>&#129504;</span>Let Our ML Model Analyze the
+              Problem
+            </div>
+            <div class="step">
+              <em>3</em><span>&#128203;</span>Get Diagnosis &amp;
+              Recommendations
+            </div>
+            <div class="step">
+              <em>4</em><span>&#128295;</span>Follow the Advice or Book a
+              Service
+            </div>
+          </div>
+        </div>
+        <div class="support" id="service">
+          <h3>Professional Service Support</h3>
+          <p>Our expert technicians are ready to help you.</p>
+          <a class="btn" href="#">Book Service &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="models">
+      <div class="wrap">
+        <h3>Popular Ford Models</h3>
+        <small>Explore our latest vehicles.</small>
+        <!-- Replace each remaining emoji with a model photo -->
+        <div class="mgrid">
+          <div class="model">
+            <div>
+              <img
+                src="{{ url_for('static', filename='images/rapter-3.png') }}"
+                alt=""
+              />
+            </div>
+            Ranger Rapter 3.0L
+          </div>
+          <div class="model">
+            <div>
+              <img
+                src="{{ url_for('static', filename='images/ford-150.png') }}"
+                alt=""
+              />
+            </div>
+            F-150 Rapter
+          </div>
+          <div class="model">
+            <div>
+              <img
+                src="{{ url_for('static', filename='images/ranger-sport-3.png') }}"
+                alt=""
+              />
+            </div>
+            Ranger Sport 3.0L
+          </div>
+          <div class="model">
+            <div>
+              <img
+                src="{{ url_for('static', filename='images/wildtrak-26.png') }}"
+                alt=""
+              />
+            </div>
+            Ranger Wildtrak
+          </div>
+          <div class="model">
+            <div>
+              <img
+                src="{{ url_for('static', filename='images/rapter-2.png') }}"
+                alt=""
+              />
+            </div>
+            Ranger Raptor 2.0L
+          </div>
+          <div class="model">
+            <div>
+              <img
+                src="{{ url_for('static', filename='images/ranger-sport-26.png') }}"
+                alt=""
+              />
+            </div>
+            Ranger Sport 2.0L
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="wrap">
+        <div class="panel">
+          <h3>&#128172; What Our Customers Say</h3>
+          <p class="quote">
+            &ldquo;The diagnosis tool is amazing! It helps me understand the
+            problem before going to the service center.&rdquo;
+          </p>
+          <div class="person">
+            <i>&#128100;</i>
+            <div><b>Sok Dara</b><small>Ford Customer</small></div>
+          </div>
+        </div>
+        <div class="panel map">
+          <h3>&#128205; Find Our Service Centers</h3>
+          <p style="font-size: 13px; margin-bottom: 14px">
+            Visit our authorized Ford service centers across Cambodia.
+          </p>
+          <a class="btn" href="#">View All Locations &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <a class="logo" href="#"
+            ><img
+              src="{{ url_for('static', filename='images/ford-logo.png') }}"
+              alt="Ford"
+              style="height: 42px"
+          /></a>
+          <p style="margin-top: 8px"><b style="color: #fff">Go Further</b></p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#diagnosis">Diagnosis</a></li>
+            <li><a href="#maintenance">Maintenance</a></li>
+            <li><a href="#service">Service Centers</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Follow Us</h5>
+          <div class="social">
+            <span>f</span><span>&#9654;</span><span>&#10148;</span
+            ><span>in</span>
+          </div>
+        </div>
+        <div>
+          <h5>RMA CAMBODIA</h5>
+          <p>Ford Cambodia is proudly distributed by RMA (Cambodia) PLC.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="copy" style="grid-column: 1/-1">
+          &copy; 2026 Ford Cambodia. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      document
+        .getElementById("qform")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var f = e.target,
+            box = document.getElementById("result");
+          var body = {
+            vehicle: f.vehicle.value,
+            year: f.year.value,
+            symptoms: f.symptoms.value.trim(),
+          };
+          box.hidden = false;
+          if (!body.symptoms) {
+            box.innerHTML = "<p>Please describe at least one symptom.</p>";
+            return;
+          }
+          box.innerHTML = "<p>Analyzing\u2026</p>";
+          try {
+            var r = await fetch("/api/predict", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            });
+            var d = await r.json().catch(function () {
+              return {};
+            });
+            if (!r.ok) throw new Error(d.error || "HTTP " + r.status);
+            box.innerHTML =
+              "<h3>Most likely causes</h3>" +
+              d.predictions
+                .map(function (p) {
+                  var pct = Math.round(p.confidence * 100);
+                  return (
+                    '<div class="bar"><div class="row"><b>' +
+                    esc(p.fault) +
+                    "</b><span>" +
+                    pct +
+                    '%</span></div><div class="track"><i style="width:' +
+                    pct +
+                    '%"></i></div>' +
+                    (p.advice ? "<small>" + esc(p.advice) + "</small>" : "") +
+                    "</div>"
+                  );
+                })
+                .join("") +
+              '<span class="note">Predicted by a machine learning model. Confirm with a qualified technician.</span>';
+          } catch (err) {
+            box.innerHTML =
+              "<p>Could not get a prediction (" +
+              esc(err.message) +
+              "). Make sure the app is running and the /api/predict route is registered.</p>";
+          }
+        });
+    </script>
+  </body>
+</html>

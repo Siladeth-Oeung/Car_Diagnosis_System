@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        {% if user.image_url %}
+        <img src="{{ user.image_url }}" alt="" class="rounded-circle mb-3" width="96" height="96">
+        {% else %}
+        <i class="bi bi-person-circle display-3 text-secondary"></i>
+        {% endif %}
+        <h4 class="mb-0">{{ user.username }}</h4>
+        <div class="text-muted small mb-2">{{ user.email }}</div>
+        <span class="badge bg-primary">{{ user.role }}</span>
+        <hr>
+        <div class="row text-center">
+          <div class="col"><div class="h4 mb-0">{{ user_facts_count }}</div><small class="text-muted">Facts</small></div>
+          <div class="col"><div class="h4 mb-0">{{ user_rules_count }}</div><small class="text-muted">Rules</small></div>
+          <div class="col"><div class="h4 mb-0">{{ user_history_count }}</div><small class="text-muted">ប្រវត្តិ</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    {# Clerk renders name, email, password, profile photo and active sessions here #}
+    <div id="clerk-profile" class="d-flex justify-content-center"></div>
+  </div>
+</div>
+
+{% include 'auth/_clerk_js.html' %}
+<script>
+window.addEventListener('load', async () => {
+  if (!window.Clerk) return;
+  await Clerk.load();
+  Clerk.mountUserProfile(document.getElementById('clerk-profile'));
+});
+</script>
+{% endblock %}

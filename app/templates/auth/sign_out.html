@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center py-5 text-muted">កំពុងចាកចេញ…</div>
+{% include 'auth/_clerk_js.html' %}
+<script>
+window.addEventListener('load', async () => {
+  if (!window.Clerk) { location.replace('/'); return; }
+  await Clerk.load();
+  await Clerk.signOut({ redirectUrl: '/' });
+});
+</script>
+{% endblock %}

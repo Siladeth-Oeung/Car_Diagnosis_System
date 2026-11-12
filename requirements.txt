@@ -1,0 +1,8 @@
+flask>=3.0,<4
+pymongo>=4.7
+clerk-backend-api>=4.0
+httpx>=0.27
+jsonschema>=4.19
+python-dotenv>=1.0
+# production server on Windows (run: waitress-serve --port=5000 run:app)
+waitress>=3.0

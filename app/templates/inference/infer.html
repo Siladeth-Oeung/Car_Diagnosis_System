@@ -1,0 +1,470 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.infer {
+    --blue-900: #00142e;
+    --blue-800: #003478;
+    --blue-600: #1351b4;
+    --blue-400: #4a90e2;
+    --sky: #7cc4f2;
+    --amber: #f5a623;
+    --green: #1f9d63;
+    --ink: #14213d;
+    --mute: #66738a;
+    --line: #e3e9f3;
+    --paper: #f4f7fc;
+    font-family: 'Kantumruy Pro', 'Noto Sans Khmer', system-ui, sans-serif;
+    color: var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.infer-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 2.5rem 2.5rem 2rem;
+    color: #fff;
+    background:
+        radial-gradient(900px 380px at 85% -10%, rgba(74,144,226,.55), transparent 60%),
+        linear-gradient(135deg, var(--blue-900) 0%, var(--blue-800) 60%, var(--blue-600) 100%);
+}
+.infer-hero::after {              /* oval motif, echoes the brand badge */
+    content: "";
+    position: absolute; right: -90px; bottom: -120px;
+    width: 440px; height: 250px;
+    border: 2px solid rgba(255,255,255,.14);
+    border-radius: 50%;
+    transform: rotate(-12deg);
+}
+.infer-hero h1 { font-weight: 700; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.35; margin: 0 0 .6rem; }
+.infer-hero p.lead { color: rgba(255,255,255,.82); max-width: 560px; font-size: 1rem; margin-bottom: 1.4rem; }
+.infer-hero .car {
+    position: absolute; right: 2rem; bottom: 0; height: 190px; max-width: 42%;
+    object-fit: contain; z-index: 1; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35));
+}
+.hero-stats { display: flex; flex-wrap: wrap; gap: .75rem; position: relative; z-index: 2; }
+.hero-stat {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(6px);
+    border-radius: 14px; padding: .6rem 1rem; min-width: 128px;
+}
+.hero-stat b { display: block; font-size: 1.5rem; line-height: 1.1; }
+.hero-stat span { font-size: .8rem; color: rgba(255,255,255,.75); }
+
+/* ---------- Panels ---------- */
+.panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 10px 30px -18px rgba(0,52,120,.35);
+    height: 100%; display: flex; flex-direction: column;
+}
+.panel-head { padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.panel-head h2 { font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--blue-800); }
+.panel-head h2 i { margin-right: .5rem; }
+.panel-body { padding: 1.2rem 1.4rem; flex: 1; }
+
+/* ---------- Toolbar ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.search {
+    flex: 1 1 220px; position: relative;
+}
+.search i { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--mute); }
+.search input {
+    width: 100%; border: 1px solid var(--line); background: var(--paper);
+    border-radius: 999px; padding: .55rem 1rem .55rem 2.4rem; font: inherit; font-size: .92rem;
+}
+.search input:focus { outline: 2px solid var(--blue-400); background: #fff; }
+.chip {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: .5rem 1rem; font: inherit; font-size: .88rem; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--blue-800); border-color: var(--blue-800); color: #fff; }
+.chip:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 2px; }
+
+/* ---------- Fact rows ---------- */
+.scale-hint { display: flex; justify-content: space-between; font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+.fact-list { max-height: 440px; overflow-y: auto; padding-right: .3rem; }
+.fact-row {
+    display: grid; grid-template-columns: auto 1fr; gap: .4rem .9rem;
+    padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 14px;
+    margin-bottom: .6rem; background: #fff; transition: border-color .15s, background .15s;
+}
+.fact-row.is-active { border-color: var(--blue-400); background: #f1f7ff; }
+.fact-id {
+    align-self: start; font-weight: 700; font-size: .78rem; color: #fff; background: var(--blue-800);
+    border-radius: 8px; padding: .2rem .55rem;
+}
+.fact-row.is-active .fact-id { background: var(--blue-600); }
+.fact-desc { font-size: .92rem; line-height: 1.5; }
+.fact-ctrl { grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem; }
+.toggle {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff; color: var(--mute); cursor: pointer;
+    display: grid; place-items: center;
+}
+.toggle:hover { border-color: var(--blue-400); color: var(--blue-600); }
+.fact-row.is-active .toggle { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
+.toggle:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 2px; }
+.conf-val {
+    flex: none; width: 3rem; text-align: center; font-weight: 700; font-size: .95rem;
+    color: var(--mute); font-variant-numeric: tabular-nums;
+}
+.fact-row.is-active .conf-val { color: var(--blue-600); }
+
+.slider {
+    --val: 0%;
+    -webkit-appearance: none; appearance: none; flex: 1; height: 8px; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(90deg, var(--blue-600) var(--val), #dde5f2 var(--val));
+}
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 4px solid var(--blue-600); box-shadow: 0 2px 6px rgba(0,52,120,.3);
+}
+.slider::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 4px solid var(--blue-600);
+}
+.slider:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 4px; }
+
+.no-match { display: none; text-align: center; color: var(--mute); padding: 1.5rem 0; }
+
+/* ---------- Action bar ---------- */
+.actionbar {
+    position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line);
+    padding: .9rem 1.4rem; border-radius: 0 0 18px 18px;
+    display: flex; gap: .6rem; flex-wrap: wrap; align-items: center;
+}
+.run-btn {
+    flex: 1 1 220px; border: 0; border-radius: 999px; padding: .8rem 1.4rem; font: inherit; font-weight: 700;
+    color: #fff; background: linear-gradient(135deg, var(--blue-800), var(--blue-600)); cursor: pointer;
+    box-shadow: 0 10px 20px -10px rgba(19,81,180,.8);
+}
+.run-btn:hover { filter: brightness(1.08); }
+.run-btn:focus-visible, .ghost-btn:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 3px; }
+.ghost-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: .8rem 1.2rem; font: inherit; cursor: pointer;
+}
+.ghost-btn.done { background: var(--green); border-color: var(--green); color: #fff; }
+.danger-zone { padding: .9rem 1.4rem 1.2rem; text-align: center; }
+.danger-zone button {
+    border: 0; background: none; color: #c0392b; font: inherit; font-size: .85rem; cursor: pointer; text-decoration: underline;
+}
+.danger-zone small { display: block; color: var(--mute); margin-top: .2rem; }
+
+/* ---------- Results ---------- */
+.obs-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+.obs-tag {
+    background: #eaf2ff; color: var(--blue-800); border-radius: 999px;
+    padding: .2rem .7rem; font-size: .8rem; font-weight: 600;
+}
+.results-scroll { max-height: 520px; overflow-y: auto; padding-right: .3rem; }
+.res {
+    display: grid; grid-template-columns: 76px 1fr; gap: 1rem; align-items: start;
+    border: 1px solid var(--line); border-radius: 16px; padding: 1rem; margin-bottom: .8rem; background: #fff;
+}
+.res.top { border-color: var(--blue-600); background: linear-gradient(180deg, #f1f7ff, #fff); box-shadow: 0 12px 24px -16px rgba(19,81,180,.7); }
+.ring {
+    --c: var(--mute);
+    width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), #e6ecf6 0);
+    animation: fill 1s ease-out both;
+}
+.ring span {
+    width: 58px; height: 58px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+    font-weight: 700; font-size: 1rem; color: var(--ink);
+}
+.ring.hi { --c: var(--green); } .ring.mid { --c: var(--amber); } .ring.lo { --c: #8a97ad; }
+@keyframes fill { from { --p: 0; } }
+.res h3 { font-size: 1.02rem; font-weight: 700; margin: 0 0 .3rem; color: var(--blue-800); }
+.res .badge-top {
+    display: inline-block; font-size: .72rem; font-weight: 700; background: var(--blue-600); color: #fff;
+    border-radius: 999px; padding: .1rem .6rem; margin-left: .4rem; vertical-align: middle;
+}
+.res .why { font-size: .88rem; color: var(--mute); margin: 0 0 .6rem; }
+.fix {
+    display: flex; gap: .6rem; background: #fff7e6; border: 1px solid #fde2a6; border-radius: 12px;
+    padding: .6rem .8rem; font-size: .88rem; margin-bottom: .6rem;
+}
+.fix i { color: var(--amber); font-size: 1.1rem; }
+.fix strong { display: block; font-size: .8rem; }
+.meta { font-size: .78rem; color: var(--mute); display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.meta code { background: var(--paper); color: var(--blue-800); padding: .05rem .45rem; border-radius: 6px; }
+.meta .cond { background: #e8f6fd; color: #0b6d9c; border-radius: 999px; padding: .05rem .6rem; font-weight: 600; }
+.history-link {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: .6rem; text-decoration: none;
+    color: var(--blue-800); font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1.1rem;
+}
+.history-link:hover { background: var(--paper); color: var(--blue-600); }
+
+/* ---------- Empty state ---------- */
+.empty { text-align: center; padding: 2rem 0.5rem; }
+.empty .glyph {
+    width: 92px; height: 92px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center;
+    font-size: 2.4rem; color: var(--blue-600); background: #eaf2ff; border: 2px dashed var(--blue-400);
+}
+.empty h3 { font-size: 1.1rem; font-weight: 700; }
+.empty p { color: var(--mute); max-width: 340px; margin: 0 auto; font-size: .92rem; }
+
+/* ---------- How it works ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; counter-reset: s; }
+.step { position: relative; padding: 1.2rem 1rem 1rem; border-radius: 16px; background: var(--paper); }
+.step::before {
+    counter-increment: s; content: counter(s);
+    position: absolute; top: -14px; left: 1rem; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blue-800); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem;
+}
+.step i { font-size: 1.6rem; color: var(--blue-600); }
+.step h4 { font-size: 1rem; font-weight: 700; margin: .5rem 0 .25rem; }
+.step p { font-size: .85rem; color: var(--mute); margin: 0; }
+
+@media (max-width: 991px) {
+    .infer-hero .car { display: none; }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 1.6rem; }
+}
+@media (max-width: 575px) {
+    .infer-hero { padding: 1.6rem 1.2rem; }
+    .res { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ring { animation: none; }
+    * { transition: none !important; }
+}
+</style>
+
+<div class="infer">
+
+    <!-- Hero -->
+    <section class="infer-hero mb-4">
+        <h1>ម៉ាស៊ីនវិភាគរោគវិនិច្ឆ័យឆ្លាតវៃ</h1>
+        <p class="lead">ប្រាប់យើងពីអ្វីដែលអ្នកសង្កេតឃើញលើរថយន្តរបស់អ្នក ហើយប្រព័ន្ធនឹងរកមូលហេតុដែលអាចកើតមាន ព្រមទាំងបង្ហាញដំណោះស្រាយតាមលំដាប់នៃទំនុកចិត្ត។</p>
+        <div class="hero-stats">
+            <div class="hero-stat"><b>{{ facts|length }}</b><span>រោគសញ្ញាដែលអាចជ្រើសរើស</span></div>
+            <div class="hero-stat"><b id="heroActive">0</b><span>ការសង្កេតសកម្ម</span></div>
+            <div class="hero-stat"><b>{{ results|length if results else 0 }}</b><span>លទ្ធផលដែលបានរកឃើញ</span></div>
+        </div>
+        <img class="car" src="{{ url_for('static', filename='images/ranger.png') }}" alt="" onerror="this.style.display='none'">
+    </section>
+
+    <div class="row g-4">
+        <!-- Observations -->
+        <div class="col-lg-7">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2><i class="bi bi-clipboard-data"></i>ការសង្កេត</h2>
+                    <span class="obs-tag"><span id="barActive">0</span> / {{ facts|length }} សកម្ម</span>
+                </div>
+
+                <form method="POST" id="inferenceForm" class="d-flex flex-column flex-grow-1">
+                    <div class="panel-body">
+                        <div class="toolbar">
+                            <label class="search">
+                                <i class="bi bi-search"></i>
+                                <input type="search" id="factSearch" placeholder="ស្វែងរករោគសញ្ញា..." autocomplete="off">
+                            </label>
+                            <button type="button" class="chip" id="onlyActive" aria-pressed="false">សកម្មតែប៉ុណ្ណោះ</button>
+                        </div>
+
+                        <div class="scale-hint">
+                            <span>0.0 = មិនបានសង្កេតឃើញ</span>
+                            <span>1.0 = សង្កេតឃើញច្បាស់លាស់</span>
+                        </div>
+
+                        <div class="fact-list" id="factList">
+                            {% for fact in facts %}
+                            {% set cur = obs_conf.get(fact.id, '0.0') if obs_conf else '0.0' %}
+                            <div class="fact-row" data-text="{{ fact.id }} {{ fact.description }}">
+                                <span class="fact-id">{{ fact.id }}</span>
+                                <div class="fact-desc">{{ fact.description }}</div>
+                                <div class="fact-ctrl">
+                                    <button type="button" class="toggle" title="បើក/បិទ (1.0 / 0.0)" aria-label="បើក ឬបិទការសង្កេត {{ fact.id }}">
+                                        <i class="bi bi-check2"></i>
+                                    </button>
+                                    <input type="range" class="slider confidence-input"
+                                           name="conf_{{ fact.id }}" min="0" max="1" step="0.1"
+                                           value="{{ cur }}" aria-label="កម្រិតទំនុកចិត្ត {{ fact.id }}">
+                                    <output class="conf-val">0.0</output>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            <div class="no-match" id="noMatch"><i class="bi bi-emoji-neutral fs-3 d-block mb-1"></i>រកមិនឃើញរោគសញ្ញាដែលត្រូវគ្នា</div>
+                        </div>
+                    </div>
+
+                    <div class="actionbar">
+                        <button type="submit" class="run-btn"><i class="bi bi-lightning-charge-fill me-2"></i>ដំណើរការរោគវិនិច្ឆ័យ</button>
+                        <button type="button" class="ghost-btn" id="resetFormBtn"><i class="bi bi-arrow-clockwise me-2"></i>កំណត់ឡើងវិញ</button>
+                    </div>
+                </form>
+
+                <form method="POST" action="{{ url_for('inference.reset_inference') }}" class="danger-zone">
+                    <button type="submit"
+                            onclick="return confirm('សកម្មភាពនេះនឹងលុបទិន្នន័យដែលបានរក្សាទុកទាំងអស់។ តើអ្នកចង់បន្តដែរឬទេ?')">
+                        <i class="bi bi-eraser me-1"></i>សម្អាតទិន្នន័យដែលបានរក្សាទុកទាំងអស់
+                    </button>
+                    <small>ប្រើប៊ូតុងនេះដើម្បីកំណត់អ្វីៗគ្រប់យ៉ាងឡើងវិញ</small>
+                </form>
+            </section>
+        </div>
+
+        <!-- Results -->
+        <div class="col-lg-5">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2><i class="bi bi-graph-up-arrow"></i>លទ្ធផលរោគវិនិច្ឆ័យ</h2>
+                    {% if results %}<span class="obs-tag">រកឃើញ {{ results|length }}</span>{% endif %}
+                </div>
+                <div class="panel-body">
+                    {% if results %}
+                    <h3 class="h6 fw-bold mb-2"><i class="bi bi-eye me-2"></i>ការសង្កេតសកម្ម</h3>
+                    <div class="obs-tags">
+                        {% for fid, conf in expanded_obs.items() %}
+                            {% if conf > 0 %}<span class="obs-tag">{{ fid }}: {{ "%.2f"|format(conf) }}</span>{% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <h3 class="h6 fw-bold mb-2"><i class="bi bi-clipboard-check me-2"></i>ការរកឃើញ</h3>
+                    <div class="results-scroll">
+                        {% for result in results %}
+                        {% set pct = (result.confidence * 100)|round|int %}
+                        <article class="res {% if loop.first %}top{% endif %}">
+                            <div class="ring {% if result.confidence > 0.7 %}hi{% elif result.confidence > 0.4 %}mid{% else %}lo{% endif %}" style="--p: {{ pct }}">
+                                <span>{{ pct }}%</span>
+                            </div>
+                            <div>
+                                <h3>
+                                    {{ result.conclusion | replace('_', ' ') | title }}
+                                    {% if loop.first %}<span class="badge-top">ទំនងបំផុត</span>{% endif %}
+                                </h3>
+
+                                {% if result.explanation %}
+                                <p class="why"><i class="bi bi-chat-quote me-1"></i>{{ result.explanation }}</p>
+                                {% endif %}
+
+                                {% if result.recommendation %}
+                                <div class="fix">
+                                    <i class="bi bi-tools"></i>
+                                    <div><strong>សកម្មភាពដែលគួរអនុវត្ត៖</strong>{{ result.recommendation }}</div>
+                                </div>
+                                {% endif %}
+
+                                <div class="meta">
+                                    <span><i class="bi bi-link me-1"></i>លក្ខខណ្ឌ (Rule):</span>
+                                    <code>{{ result.rule_id }}</code>
+                                    <span class="ms-1"><i class="bi bi-lightning me-1"></i>មូលហេតុបង្ក៖</span>
+                                    {% for cond in result.triggered_conditions %}<span class="cond">{{ cond }}</span>{% endfor %}
+                                </div>
+                            </div>
+                        </article>
+                        {% endfor %}
+                    </div>
+
+                    <a href="{{ url_for('history.history_list') }}" class="history-link">
+                        <i class="bi bi-clock-history"></i>មើលប្រវត្តិនៃការធ្វើរោគវិនិច្ឆ័យ
+                    </a>
+
+                    {% else %}
+                    <div class="empty">
+                        <div class="glyph"><i class="bi bi-search"></i></div>
+                        <h3>មិនទាន់មានលទ្ធផលរោគវិនិច្ឆ័យ</h3>
+                        <p>រុញរបារទំនុកចិត្តលើរោគសញ្ញាដែលអ្នកសង្កេតឃើញ រួចចុច «ដំណើរការរោគវិនិច្ឆ័យ» ដើម្បីមើលលទ្ធផលនៅទីនេះ។</p>
+                        {% if obs_conf %}
+                        <div class="alert alert-warning mt-3 text-start small">
+                            <i class="bi bi-info-circle me-2"></i>អ្នកមានតម្លៃទំនុកចិត្តដែលបានរក្សាទុក ប៉ុន្តែមិនទាន់បានធ្វើរោគវិនិច្ឆ័យទេ។ សូមចុច «ដំណើរការរោគវិនិច្ឆ័យ» ដើម្បីវិភាគ។
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <section class="mt-5 mb-3">
+        <h2 class="h5 fw-bold mb-4" style="color: var(--blue-800)">របៀបប្រើប្រាស់ម៉ាស៊ីនវិភាគរោគវិនិច្ឆ័យ</h2>
+        <div class="steps">
+            <div class="step"><i class="bi bi-sliders"></i><h4>កំណត់ទំនុកចិត្ត</h4><p>បញ្ចូលតម្លៃចន្លោះពី 0.0 ដល់ 1.0 សម្រាប់រោគសញ្ញាដែលបានសង្កេត</p></div>
+            <div class="step"><i class="bi bi-lightning-charge"></i><h4>ដំណើរការវិភាគ</h4><p>ចុចដើម្បីវិភាគជាមួយម៉ាស៊ីនវិភាគ</p></div>
+            <div class="step"><i class="bi bi-graph-up"></i><h4>ពិនិត្យលទ្ធផល</h4><p>ទទួលបានលទ្ធផលរោគវិនិច្ឆ័យដែលរៀបតាមចំណាត់ថ្នាក់ទំនុកចិត្ត</p></div>
+            <div class="step"><i class="bi bi-cloud-check"></i><h4>រក្សាទុកស្វ័យប្រវត្តិ</h4><p>ការងាររបស់អ្នកត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិជានិច្ច</p></div>
+        </div>
+    </section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const rows = Array.from(document.querySelectorAll('.fact-row'));
+    const heroActive = document.getElementById('heroActive');
+    const barActive = document.getElementById('barActive');
+    const search = document.getElementById('factSearch');
+    const onlyActive = document.getElementById('onlyActive');
+    const noMatch = document.getElementById('noMatch');
+    const resetBtn = document.getElementById('resetFormBtn');
+
+    function paint(row) {
+        const input = row.querySelector('.slider');
+        const v = Math.min(1, Math.max(0, parseFloat(input.value) || 0));
+        input.style.setProperty('--val', (v * 100) + '%');
+        row.querySelector('.conf-val').textContent = v.toFixed(1);
+        row.classList.toggle('is-active', v > 0);
+    }
+
+    function refresh() {
+        const n = rows.filter(r => parseFloat(r.querySelector('.slider').value) > 0).length;
+        heroActive.textContent = n;
+        barActive.textContent = n;
+        applyFilter();
+    }
+
+    function applyFilter() {
+        const q = (search.value || '').trim().toLowerCase();
+        const act = onlyActive.getAttribute('aria-pressed') === 'true';
+        let shown = 0;
+        rows.forEach(r => {
+            const okText = !q || r.dataset.text.toLowerCase().includes(q);
+            const okAct = !act || r.classList.contains('is-active');
+            const ok = okText && okAct;
+            r.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+        });
+        noMatch.style.display = shown ? 'none' : 'block';
+    }
+
+    rows.forEach(row => {
+        const input = row.querySelector('.slider');
+        paint(row);
+        input.addEventListener('input', () => { paint(row); refresh(); });
+        row.querySelector('.toggle').addEventListener('click', () => {
+            input.value = parseFloat(input.value) > 0 ? 0 : 1;
+            paint(row); refresh();
+        });
+    });
+
+    search.addEventListener('input', applyFilter);
+    onlyActive.addEventListener('click', () => {
+        const on = onlyActive.getAttribute('aria-pressed') !== 'true';
+        onlyActive.setAttribute('aria-pressed', on);
+        applyFilter();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        rows.forEach(r => { r.querySelector('.slider').value = 0; paint(r); });
+        refresh();
+        const html = resetBtn.innerHTML;
+        resetBtn.innerHTML = '<i class="bi bi-check2 me-2"></i>បានកំណត់ឡើងវិញ!';
+        resetBtn.classList.add('done');
+        setTimeout(() => { resetBtn.innerHTML = html; resetBtn.classList.remove('done'); }, 1500);
+    });
+
+    refresh();
+});
+</script>
+{% endblock %}

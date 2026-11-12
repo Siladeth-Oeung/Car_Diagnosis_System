@@ -1,0 +1,20 @@
+# secrets and local state
+.env
+instance/
+*.log
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# editors / OS
+.vscode/
+.idea/
+tempCodeRunnerFile.py
+.DS_Store
+
+# legacy files that must never be committed again
+*.db
+*.db.backup

@@ -281,7 +281,7 @@
       }
       .quick form {
         display: grid;
-        grid-template-columns: 1fr 0.7fr 1.6fr auto;
+        grid-template-columns: 1fr 1.6fr auto;
         gap: 14px;
         align-items: end;
         margin-top: 12px;
@@ -745,6 +745,73 @@
           margin-left: 0;
         }
       }
+      .dropdown {
+        position: relative;
+      }
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 190px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 8px 0;
+        box-shadow: 0 8px 20px rgba(6, 27, 82, 0.15);
+        z-index: 30;
+      }
+      .dropdown:hover .dropdown-menu,
+      .dropdown:focus-within .dropdown-menu {
+        display: block;
+      }
+      .dropdown-menu a {
+        display: block;
+        padding: 8px 16px;
+        white-space: nowrap;
+      }
+      .dropdown-menu a:hover {
+        background: var(--sky);
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: 0;
+        font-size: 26px;
+        cursor: pointer;
+        color: var(--navy2);
+      }
+
+      @media (max-width: 960px) {
+        .menu-toggle {
+          display: block;
+        }
+        .links.open {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          background: #fff;
+          padding: 16px 20px;
+          box-shadow: 0 8px 20px rgba(6, 27, 82, 0.12);
+        }
+        .dropdown-menu {
+          display: block;
+          position: static;
+          box-shadow: none;
+          padding-left: 12px;
+        }
+      }
+      .hero-car,
+      .quick .thumb img {
+        transition: opacity 0.15s ease;
+      }
     </style>
   </head>
   <body>
@@ -766,12 +833,27 @@
             src="{{ url_for('static', filename='images/ford-logo.png') }}"
             alt="Ford"
         /></a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Menu"
+          onclick="document.querySelector('.links').classList.toggle('open')"
+        >
+          &#9776;
+        </button>
         <div class="links">
-          <a class="active" href="#">&#8962; Home</a>
-          <a href="#diagnosis">Diagnosis &#9662;</a>
+          <a class="active" href="{{ url_for('main.home') }}">&#8962; Home</a>
+          <div class="dropdown">
+            <a href="{{ url_for('inference.infer') }}">Diagnosis &#9662;</a>
+            <div class="dropdown-menu">
+              <a href="#diagnosis">Quick diagnosis</a>
+              <a href="{{ url_for('inference.infer') }}">Full diagnosis</a>
+              <a href="{{ url_for('history.history_list') }}">History</a>
+            </div>
+          </div>
           <a href="#maintenance">Maintenance</a>
-          <a href="#service">Service Centers &#9662;</a>
-          <a href="#about">About &#9662;</a>
+          <a href="#service">Service Centers</a>
+          <a href="#about">About</a>
         </div>
         <div class="nav-actions">
           <span aria-label="Search">&#128269;</span>
@@ -799,7 +881,7 @@
             of your car problem and shows how confident it is.
           </p>
           <div class="cta">
-            <a class="btn" href="#diagnosis"
+            <a class="btn" href="{{ url_for('inference.infer') }}"
               >&#128295; Start Diagnosis &rarr;</a
             >
             <a class="btn dark" href="#">&#9654; Watch Video</a>
@@ -811,6 +893,7 @@
           </div>
         </div>
         <img
+          id="heroCar"
           class="hero-car"
           src="{{ url_for('static', filename='images/rapter-3.png') }}"
           alt="Blue Ford Ranger pickup"
@@ -823,6 +906,7 @@
         <div class="card">
           <div class="thumb">
             <img
+              id="thumbCar"
               src="{{ url_for('static', filename='images/rapter-3.png') }}"
               alt=""
             />
@@ -842,22 +926,12 @@
               <div>
                 <label for="veh">Your Vehicle</label>
                 <select id="veh" name="vehicle">
-                  <option>Ranger Rapter 3.0L</option>
-                  <option>F-150 Rapter</option>
-                  <option>Ranger Sport 3.0L</option>
-                  <option>Ranger Wildtrak</option>
-                  <option>Ranger Raptor 2.0L</option>
-                  <option>Ranger Sport 2.0L</option>
-                </select>
-              </div>
-              <div>
-                <label for="yr">Year</label>
-                <select id="yr" name="year">
-                  <option>2023</option>
-                  <option>2022</option>
-                  <option>2021</option>
-                  <option>2020</option>
-                  <option>2019</option>
+                  <option value="rapter-3.png">Ranger Rapter 3.0L</option>
+                  <option value="ford-150.png">F-150 Rapter</option>
+                  <option value="ranger-sport-3.png">Ranger Sport 3.0L</option>
+                  <option value="wildtrak-26.png">Ranger Wildtrak</option>
+                  <option value="rapter-2.png">Ranger Raptor 2.0L</option>
+                  <option value="ranger-sport-26.png">Ranger Sport 2.0L</option>
                 </select>
               </div>
               <div>
@@ -894,7 +968,7 @@
               <p>
                 Predict likely faults from your symptoms with a trained model.
               </p>
-              <a href="#">Learn More &rarr;</a>
+              <a href="{{ url_for('inference.infer') }}">Learn More &rarr;</a>
             </div>
           </div>
           <div class="feat">
@@ -902,7 +976,7 @@
             <div>
               <h4>Maintenance Guide</h4>
               <p>Receive personalized maintenance recommendations.</p>
-              <a href="#">Learn More &rarr;</a>
+              <a class="btn" href="#locator">Find Nearest &rarr;</a>
             </div>
           </div>
           <div class="feat">
@@ -910,7 +984,9 @@
             <div>
               <h4>Diagnostic Reports</h4>
               <p>Download detailed reports in PDF format.</p>
-              <a href="#">Learn More &rarr;</a>
+              <a href="{{ url_for('history.history_list') }}"
+                >Learn More &rarr;</a
+              >
             </div>
           </div>
           <div class="feat">
@@ -1087,15 +1163,20 @@
             <div><b>Sok Dara</b><small>Ford Customer</small></div>
           </div>
         </div>
-        <div class="panel map">
-          <h3>&#128205; Find Our Service Centers</h3>
-          <p style="font-size: 13px; margin-bottom: 14px">
-            Visit our authorized Ford service centers across Cambodia.
-          </p>
-          <a class="btn" href="#">View All Locations &rarr;</a>
-        </div>
+        <div class="panel">
+    <h3>&#128205; Nearest Ford Service Center</h3>
+    <button class="btn" id="findBtn" type="button">Use my location</button>
+    <div id="nearest" style="margin-top: 14px"></div>
+    <small class="note">
+      Distances are straight-line estimates. Call before visiting to confirm
+      service availability and opening hours.
+    </small>
+  </div>
       </div>
     </section>
+    <section class="wrap" id="locator" style="padding: 10px 20px 34px">
+  
+</section>
 
     <footer>
       <div class="wrap">
@@ -1165,7 +1246,7 @@
           var f = e.target,
             box = document.getElementById("result");
           var body = {
-            vehicle: f.vehicle.value,
+            vehicle: f.vehicle.options[f.vehicle.selectedIndex].text,
             year: f.year.value,
             symptoms: f.symptoms.value.trim(),
           };
@@ -1185,6 +1266,19 @@
               return {};
             });
             if (!r.ok) throw new Error(d.error || "HTTP " + r.status);
+
+            if (!d.predictions || !d.predictions.length) {
+              box.innerHTML =
+                "<p>" +
+                esc(
+                  d.error ||
+                    d.note ||
+                    "No matching causes found. Try words like: clicking, dashboard, headlights, grinding.",
+                ) +
+                "</p>";
+              return;
+            }
+
             box.innerHTML =
               "<h3>Most likely causes</h3>" +
               d.predictions
@@ -1212,5 +1306,117 @@
           }
         });
     </script>
+    <script>
+      (function () {
+        var links = document.querySelectorAll(".links a[href^='#']");
+        var sections = [];
+        var lock = false;
+
+        links.forEach(function (a) {
+          var el = document.getElementById(a.getAttribute("href").slice(1));
+          if (el) sections.push({ a: a, el: el });
+        });
+
+        function setActive(a) {
+          document.querySelectorAll(".links a").forEach(function (x) {
+            x.classList.remove("active");
+          });
+          a.classList.add("active");
+        }
+
+        links.forEach(function (a) {
+          a.addEventListener("click", function () {
+            setActive(a);
+            lock = true;
+            setTimeout(function () {
+              lock = false;
+            }, 900);
+          });
+        });
+
+        window.addEventListener("scroll", function () {
+          if (lock) return;
+          var y = window.scrollY + 120,
+            current = null;
+          sections.forEach(function (s) {
+            if (s.el.getBoundingClientRect().top + window.scrollY <= y)
+              current = s.a;
+          });
+          if (current) setActive(current);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var base = "{{ url_for('static', filename='images/') }}";
+        var sel = document.getElementById("veh");
+        var imgs = [
+          document.getElementById("heroCar"),
+          document.getElementById("thumbCar"),
+        ];
+        sel.addEventListener("change", function () {
+          var src = base + sel.value;
+          imgs.forEach(function (img) {
+            if (!img) return;
+            img.style.opacity = 0;
+            setTimeout(function () {
+              img.src = src;
+              img.style.opacity = 1;
+            }, 150);
+          });
+        });
+      })();
+    </script>
+    <script>
+  (function () {
+    // lat/lng are APPROXIMATE. Verify each one in Google Maps (right-click the
+    // exact spot > click the coordinates) and replace before publishing.
+    var centers = [
+      { name: "Ford Showroom - Monivong Blvd", addr: "444, Preah Monivong Blvd (93), Phnom Penh", lat: 11.553, lng: 104.919 },
+      { name: "Ford Showroom - Tuek Thla", addr: "275 Russian Federation Blvd (110), Phnom Penh", lat: 11.538, lng: 104.874 },
+      { name: "Ford Showroom - Chroy Changvar", addr: "418, National Road 6, Prek Leap, Chroy Changvar, Phnom Penh", lat: 11.596, lng: 104.93 },
+      { name: "Ford Showroom - Boeng Baitong", addr: "Oknha Mong Reththy St (1928), Phnom Penh", lat: 11.585, lng: 104.89 },
+      { name: "Ford Showroom - Hanoi Blvd (1019)", addr: "Phnom Penh Hanoi Friendship Blvd (1019), Phnom Penh", lat: 11.6, lng: 104.86 },
+      { name: "Ford Siem Reap", addr: "Siem Reap", lat: 13.3671, lng: 103.8448 },
+      { name: "Ford Battambang", addr: "Battambang", lat: 13.0957, lng: 103.2022 },
+      { name: "Ford Kampong Cham", addr: "Kampong Cham", lat: 11.9934, lng: 105.4635 }
+    ];
+
+    function km(a, b, c, d) {
+      var r = Math.PI / 180, R = 6371;
+      var x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
+      var h = x * x + Math.cos(a * r) * Math.cos(c * r) * y * y;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    var out = document.getElementById("nearest");
+    document.getElementById("findBtn").addEventListener("click", function () {
+      if (!navigator.geolocation) { out.textContent = "Location is not supported by this browser."; return; }
+      out.textContent = "Finding your location...";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var la = pos.coords.latitude, ln = pos.coords.longitude;
+        var list = centers.map(function (c) {
+          return Object.assign({ d: km(la, ln, c.lat, c.lng) }, c);
+        }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+
+        out.innerHTML = list.map(function (c, i) {
+          var link = "https://www.google.com/maps/dir/?api=1&destination=" +
+            encodeURIComponent(c.name + " " + c.addr);
+          return '<div class="bar"><div class="row"><b>' + (i === 0 ? "Nearest: " : "") +
+            esc(c.name) + "</b><span>" + c.d.toFixed(1) + " km</span></div><small>" +
+            esc(c.addr) + '</small><a class="btn ghost" style="margin-top:6px" target="_blank" rel="noopener" href="' +
+            link + '">Get directions</a></div>';
+        }).join("");
+      }, function () {
+        out.innerHTML = 'Location was blocked. <a href="https://www.google.com/maps/search/Ford+service+center+Cambodia" target="_blank" rel="noopener">Search on Google Maps</a>.';
+      }, { timeout: 10000 });
+    });
+  })();
+</script>
   </body>
 </html>

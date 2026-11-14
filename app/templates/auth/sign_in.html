@@ -1,48 +1,82 @@
-{% extends 'base.html' %}
-
-{% block content %}
+{% extends 'base.html' %} {% block content %}
 <div class="row justify-content-center py-4">
   <div class="col-md-6 col-lg-5 text-center">
     {% if error %}
     <div class="alert alert-danger text-start">
       <strong>ម៉ាស៊ីនមេមិនទទួលយក session របស់អ្នកទេ។</strong>
       <div class="small mt-1">
-        ពិនិត្យ <code>CLERK_SECRET_KEY</code> និង <code>CLERK_AUTHORIZED_PARTIES</code> ក្នុង <code>.env</code>
-        (ត្រូវតែដូច origin ក្នុងកម្មវិធីរុករក ឧ. <code>http://localhost:5000</code>) រួចចូលគណនីម្តងទៀត។
+        ពិនិត្យ <code>CLERK_SECRET_KEY</code> និង
+        <code>CLERK_AUTHORIZED_PARTIES</code> ក្នុង
+        <code>.env</code>
+        (ត្រូវតែដូច origin ក្នុងកម្មវិធីរុករក ឧ.
+        <code>http://localhost:5000</code>) រួចចូលគណនីម្តងទៀត។
       </div>
     </div>
-    <button id="signOutBtn" class="btn btn-outline-secondary" type="button">ចាកចេញ រួចព្យាយាមម្តងទៀត</button>
+
+    <button id="signOutBtn" class="btn btn-outline-secondary" type="button">
+      ចាកចេញ រួចព្យាយាមម្តងទៀត
+    </button>
     {% endif %}
+
     <div id="clerk-mount" class="d-flex justify-content-center"></div>
   </div>
 </div>
 
 {% include 'auth/_clerk_js.html' %}
+
 <script>
-window.addEventListener('load', async () => {
-  if (!window.Clerk) return;
-  await Clerk.load();
+  window.addEventListener('load', async () => {
+    try {
+      if (!window.Clerk) {
+        throw new Error('ClerkJS was not loaded.');
+      }
 
-  const next = {{ next|tojson }};
-  const cont = '/auth/continue?next=' + encodeURIComponent(next);
-  const failed = {{ 'true' if error else 'false' }};
+      await Clerk.load({
+        ui: {
+          ClerkUI: window.__internal_ClerkUICtor
+        }
+      });
 
-  if (Clerk.user && !failed) {              // already signed in: refresh the cookie, then continue
-    try { await Clerk.session.getToken(); } catch (e) {}
-    location.replace(cont);
-    return;
-  }
-  if (failed) {
-    document.getElementById('signOutBtn').addEventListener('click',
-      () => Clerk.signOut({ redirectUrl: '/login' }));
-    return;
-  }
-  const el = document.getElementById('clerk-mount');
-  {% if mode == 'sign_up' %}
-  Clerk.mountSignUp(el, { signInUrl: '/login', forceRedirectUrl: cont });
-  {% else %}
-  Clerk.mountSignIn(el, { signUpUrl: '/register', forceRedirectUrl: cont });
-  {% endif %}
-});
+      const next = {{ next|tojson }};
+      const cont = '/auth/continue?next=' + encodeURIComponent(next);
+      const failed = {{ 'true' if error else 'false' }};
+
+      if (Clerk.user && !failed) {
+        try {
+          await Clerk.session.getToken();
+        } catch (e) {
+          console.error('Could not refresh Clerk session:', e);
+        }
+
+        location.replace(cont);
+        return;
+      }
+
+      if (failed) {
+        document.getElementById('signOutBtn').addEventListener(
+          'click',
+          () => Clerk.signOut({ redirectUrl: '/login' })
+        );
+        return;
+      }
+
+      const el = document.getElementById('clerk-mount');
+
+      {% if mode == 'sign_up' %}
+      Clerk.mountSignUp(el, {
+        signInUrl: '/login',
+        forceRedirectUrl: cont
+      });
+      {% else %}
+      Clerk.mountSignIn(el, {
+        signUpUrl: '/register',
+        forceRedirectUrl: cont
+      });
+      {% endif %}
+
+    } catch (error) {
+      console.error('Clerk sign-in initialization failed:', error);
+    }
+  });
 </script>
 {% endblock %}

@@ -1,8 +1,21 @@
-{# Loads ClerkJS (browser SDK). Needs CLERK_PUBLISHABLE_KEY in .env #}
-{% if clerk_publishable_key and clerk_frontend_api %}
-<script async crossorigin="anonymous"
-        data-clerk-publishable-key="{{ clerk_publishable_key }}"
-        src="https://{{ clerk_frontend_api }}/npm/@clerk/clerk-js@5/dist/clerk.browser.js"></script>
+{# Load Clerk UI before ClerkJS #} {% if clerk_publishable_key and
+clerk_frontend_api %}
+
+<script
+  defer
+  crossorigin="anonymous"
+  src="https://{{ clerk_frontend_api }}/npm/@clerk/ui@1/dist/ui.browser.js"
+></script>
+
+<script
+  defer
+  crossorigin="anonymous"
+  data-clerk-publishable-key="{{ clerk_publishable_key }}"
+  src="https://{{ clerk_frontend_api }}/npm/@clerk/clerk-js@6.42.3/dist/clerk.browser.js"
+></script>
+
 {% else %}
-<div class="alert alert-danger">CLERK_PUBLISHABLE_KEY មិនទាន់កំណត់ក្នុង <code>.env</code></div>
+<div class="alert alert-danger">
+  CLERK_PUBLISHABLE_KEY មិនទាន់កំណត់ក្នុង <code>.env</code>
+</div>
 {% endif %}

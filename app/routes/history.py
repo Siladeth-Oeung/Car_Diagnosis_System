@@ -26,29 +26,36 @@ def _decorate(item: dict) -> dict:
 @login_required
 def history_list():
     try:
-        items = [_decorate(i) for i in history_repo.get_all(g.current_user.id)]
-        return render_template("history/list.html", items=items)
+        user = g.current_user
+        uid = None if user.is_admin() else user.id
+        items = [_decorate(i) for i in history_repo.get_all(uid)]
+        if user.is_admin():
+            items.reverse()  # newest first for admin
+        return render_template("history/list.html", items=items, show_user=user.is_admin())
     except Exception:
+        import traceback
+        traceback.print_exc()
         flash("កំហុសក្នុងការទាញយកប្រវត្តិ", "danger")
-        return render_template("history/list.html", items=[])
+        return render_template("history/list.html", items=[], show_user=False)
 
 
 @bp.route("/history/<hid>")
 @login_required
 def history_detail(hid):
-    item = history_repo.get(hid, g.current_user.id)
+    uid = None if g.current_user.is_admin() else g.current_user.id
+    item = history_repo.get(hid, uid)
     if not item:
         flash("រកមិនឃើញធាតុប្រវត្តិ", "warning")
         return redirect(url_for("history.history_list"))
-    return render_template("history/detail.html", item=item)
+    return render_template("history/detail.html", item=_decorate(item))
 
 
 @bp.route("/history/delete/<hid>", methods=["POST"])
 @login_required
 def delete_history(hid):
-    # Only the owner may delete (the old code let any signed-in user delete any entry).
-    old = history_repo.get(hid, g.current_user.id)
-    if old and history_repo.delete(hid, g.current_user.id):
+    uid = None if g.current_user.is_admin() else g.current_user.id
+    old = history_repo.get(hid, uid)
+    if old and history_repo.delete(hid, uid):
         from app.services import audit
 
         audit.record("DELETE", "history", hid, old, None)

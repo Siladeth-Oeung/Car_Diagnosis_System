@@ -299,7 +299,8 @@
               </a>
             </li>
 
-            {% if current_user.is_authenticated %}
+            {% if current_user.is_authenticated %} {% if current_user.role ==
+            'admin' %}
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center {% if request.endpoint == 'facts.facts_list' %}active{% endif %}"
@@ -308,6 +309,7 @@
                 <i class="bi bi-list-check me-1"></i>បញ្ហារថយន្ត
               </a>
             </li>
+
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center {% if request.endpoint == 'rules.rules_list' %}active{% endif %}"
@@ -316,6 +318,8 @@
                 <i class="bi bi-diagram-3 me-1"></i>ច្បាប់
               </a>
             </li>
+            {% endif %}
+
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center {% if request.endpoint == 'inference.infer' %}active{% endif %}"
@@ -325,6 +329,7 @@
                 >ម៉ាស៊ីនសន្និដ្ឋាន
               </a>
             </li>
+
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center {% if request.endpoint == 'history.history_list' %}active{% endif %}"
@@ -333,6 +338,7 @@
                 <i class="bi bi-clock-history me-1"></i>ប្រវត្តិ
               </a>
             </li>
+
             {% if current_user.role == 'admin' %}
             <li class="nav-item">
               <a
@@ -342,9 +348,9 @@
                 <i class="bi bi-shield-lock me-1"></i>ផ្ទាំងគ្រប់គ្រង
               </a>
             </li>
-            {% endif %} {% else %} {% for icon, label in [('list-check',
+            {% endif %} {% else %} {% for icon, label in [ ('list-check',
             'បញ្ហារថយន្ត'), ('diagram-3', 'ច្បាប់'), ('lightning-charge-fill',
-            'ម៉ាស៊ីនសន្និដ្ឋាន')] %}
+            'ម៉ាស៊ីនសន្និដ្ឋាន') ] %}
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center"
@@ -401,7 +407,9 @@
                 </li>
                 {% if current_user.role == 'admin' %}
                 <li>
-                  <a class="dropdown-item" href="{{ url_for('admin.admin_users') }}"
+                  <a
+                    class="dropdown-item"
+                    href="{{ url_for('admin.admin_users') }}"
                     ><i class="bi bi-people me-2"></i>គ្រប់គ្រង</a
                   >
                 </li>
@@ -418,7 +426,9 @@
             </li>
             {% else %}
             <li class="nav-item">
-              <a class="btn btn-outline-primary" href="{{ url_for('auth.sign_in') }}"
+              <a
+                class="btn btn-outline-primary"
+                href="{{ url_for('auth.sign_in') }}"
                 ><i class="bi bi-box-arrow-in-right me-1"></i>ចូលប្រើ</a
               >
             </li>
@@ -463,14 +473,7 @@
     </main>
 
     <!-- Footer -->
-    {% set team = [ ('Khan', 'ខាន់ សម្បត្តិ', 'sombath.jpg', 'primary',
-    'អ្នកគ្រប់គ្រង់គម្រោង', 'អ្នកអភិវឌ្ឍន៍កម្មវិធីនិងស្ថាបត្យករប្រព័ន្ធ'),
-    ('Peach', 'ប៉ិច ពុទ្ធារិទ្ធ', 'thearith.jpg', 'success',
-    'ស្ថាបត្យករប្រព័ន្ធ', 'ការអភិវឌ្ឍ Backend និងម៉ាស៊ីន AI'), ('Chorn', 'ឆន
-    បញ្ញា', 'panha.png', 'warning', 'វិស្វករ AI',
-    'ប្រព័ន្ធអ្នកជំនាញនិងម៉ាស៊ីនសន្និដ្ឋាន'), ('Nin', 'និន តេងហ៊ាង',
-    'teangheang.png', 'info', 'អ្នកអភិវឌ្ឍ Frontend', 'ការរចនា UI/UX
-    និងការអភិវឌ្ឍ Frontend') ] %}
+
     <footer class="site-footer">
       <div class="container">
         <div class="row g-4">
@@ -525,6 +528,7 @@
                 class="btn btn-outline-light btn-sm"
                 ><i class="bi bi-gear me-1"></i>ឧបករណ៍វិនិច្ឆ័យ</a
               >
+              {% if current_user.role == 'admin' %}
               <a
                 href="{{ url_for('facts.facts_list') }}"
                 class="btn btn-outline-light btn-sm"
@@ -535,7 +539,7 @@
                 class="btn btn-outline-light btn-sm"
                 ><i class="bi bi-diagram-3 me-1"></i>គ្រប់គ្រងច្បាប់</a
               >
-              {% else %}
+              {% endif %} {% else %}
               <a
                 href="{{ url_for('auth.sign_in') }}"
                 class="btn btn-outline-light btn-sm"

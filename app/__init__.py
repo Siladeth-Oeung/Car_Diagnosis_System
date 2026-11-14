@@ -44,9 +44,9 @@ def create_app(config_class=Config) -> Flask:
             "b64encode": b64encode,
         }
 
-    from .routes import admin, auth, facts, history, inference, main, rules, taxonomy
+    from .routes import admin, api, auth, facts, history, inference, main, rules, taxonomy
 
-    for module in (main, auth, facts, rules, taxonomy, inference, history, admin):
+    for module in (main, auth, facts, rules, taxonomy, inference, history, admin, api):
         app.register_blueprint(module.bp)
 
     logging.basicConfig(level=logging.INFO)

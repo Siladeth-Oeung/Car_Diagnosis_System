@@ -1,0 +1,2731 @@
+{% extends 'base.html' %} {% block title %}ផ្ទាំងគ្រប់គ្រង -
+ជំនួយការដោះស្រាយបញ្ហារថយន្ត{% endblock %} {% block content %}
+<style>
+  /* ===== GLOBAL ADMIN STYLES ===== */
+  .admin-container {
+    font-family: "Segoe UI", "Noto Sans Khmer", "Roboto", sans-serif;
+  }
+  /* Last updated at 19 time 6:48PM in Timeline  */
+  /* ===== ADMIN HERO HEADER ===== */
+  .admin-hero {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 2.5rem 0;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .admin-hero::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+      circle,
+      rgba(52, 152, 219, 0.1) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+  }
+
+  .admin-hero h1 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .admin-hero .alert-light {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 20px;
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    border-bottom: 2px solid #e9ecef;
+    margin-bottom: 2rem;
+  }
+
+  .nav-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    font-weight: 500;
+    padding: 12px 20px;
+    margin-right: 5px;
+    border-radius: 10px 10px 0 0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-tabs .nav-link:hover {
+    color: #495057;
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+  }
+
+  .nav-tabs .nav-link.active {
+    color: #2c3e50;
+    background-color: white;
+    border: 2px solid #dee2e6;
+    border-bottom-color: white;
+    font-weight: 600;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-tabs .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+  }
+
+  /* ===== DASHBOARD STATS ===== */
+  .dashboard-stats {
+    margin-bottom: 30px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    height: 100%;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    border-color: #e9ecef;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    line-height: 1.2;
+    margin-bottom: 5px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .stat-card i {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    padding: 15px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+
+  .stat-card:nth-child(1) i {
+    color: #3498db;
+  }
+  .stat-card:nth-child(2) i {
+    color: #2ecc71;
+  }
+  .stat-card:nth-child(3) i {
+    color: #e74c3c;
+  }
+  .stat-card:nth-child(4) i {
+    color: #9b59b6;
+  }
+
+  /* ===== QUICK ACTIONS ===== */
+  .quick-actions .card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  }
+
+  .quick-actions .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .quick-actions .card-body {
+    padding: 2rem 1rem;
+  }
+
+  .quick-actions .card i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .quick-actions .card h6 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0;
+  }
+
+  /* ===== USERS TABLE - ENHANCED ===== */
+  .users-table-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .users-table-container .card-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+    color: white;
+    border: none;
+    padding: 1.25rem 1.5rem;
+    border-radius: 15px 15px 0 0 !important;
+  }
+
+  .users-table-container .card-header h5 {
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .users-table {
+    margin: 0;
+    border: none;
+  }
+
+  .users-table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    padding: 16px 12px;
+    font-weight: 600;
+    color: #2c3e50;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .users-table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .users-table tbody tr:hover {
+    background-color: #f8f9fa !important;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .users-table td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    border: none;
+    font-size: 0.95rem;
+  }
+
+  .user-id-badge {
+    font-family: "Courier New", monospace;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .current-user-badge {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    box-shadow: 0 4px 10px rgba(67, 233, 123, 0.3);
+  }
+
+  .user-status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .users-table .form-select-sm {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .users-table .form-select-sm:hover {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  }
+
+  .users-table .form-select-sm:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+  }
+
+  .user-actions .btn-group {
+    gap: 5px;
+  }
+
+  .user-actions .btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+  }
+
+  .user-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ===== AUDIT TABLE STYLES ===== */
+  #auditLogsTable th {
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+    color: white;
+    font-weight: 600;
+    padding: 12px 8px;
+    border: none;
+    white-space: nowrap;
+  }
+
+  #auditLogsTable td {
+    padding: 10px 8px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .audit-log-row {
+    transition: all 0.2s ease;
+  }
+
+  .audit-log-row:hover {
+    background-color: #f8f9fa;
+    transform: translateX(2px);
+  }
+
+  .audit-stat-box {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    min-width: 150px;
+  }
+
+  .audit-stat-box .stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #2c3e50;
+    font-size: 1.2rem;
+  }
+
+  .audit-stat-box .stat-icon.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+  }
+
+  .audit-stat-box .stat-icon.bg-primary {
+    background: linear-gradient(135deg, #007bff 0%, #17a2b8 100%);
+    color: white;
+  }
+
+  .audit-stat-box .stat-icon.bg-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+    color: white;
+  }
+
+  .audit-stat-box .stat-info {
+    flex: 1;
+  }
+
+  .audit-stat-box .stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #2c3e50;
+    margin-bottom: 2px;
+  }
+
+  .audit-stat-box .stat-label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .data-preview-container {
+    max-width: 200px;
+  }
+
+  .data-change {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+  }
+
+  .data-change.old-data {
+    background: rgba(220, 53, 69, 0.1);
+    border-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+  }
+
+  .data-change.new-data {
+    background: rgba(40, 167, 69, 0.1);
+    border-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+  }
+
+  .user-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ===== MODAL ENHANCEMENTS ===== */
+  .modal-audit-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .modal-section-title {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #f0f0f0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .modal-section-title i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+  }
+
+  .modal-audit-section .form-control {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .modal-data-value {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-height: 350px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+
+  .modal-data-value::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .modal-data-value::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+
+  .modal-data-value::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+
+  .modal-data-value::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  /* ===== RESPONSIVE DESIGN ===== */
+  @media (max-width: 992px) {
+    #auditLogsTable {
+      font-size: 0.85rem;
+    }
+
+    .audit-stat-box {
+      min-width: 130px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .audit-stat-box {
+      min-width: 120px;
+      padding: 8px;
+      gap: 8px;
+    }
+
+    .audit-stat-box .stat-number {
+      font-size: 1.3rem;
+    }
+
+    #auditLogsTable th,
+    #auditLogsTable td {
+      padding: 8px 6px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .audit-stat-box {
+      min-width: 110px;
+    }
+
+    .audit-filter-section .row {
+      margin: 0 -10px;
+    }
+
+    .audit-filter-section .col-md-3,
+    .audit-filter-section .col-md-4,
+    .audit-filter-section .col-md-2 {
+      padding: 0 10px;
+      margin-bottom: 15px;
+    }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .audit-table tbody tr {
+    animation: fadeInUp 0.3s ease forwards;
+    animation-delay: calc(var(--row-index, 0) * 0.05s);
+    opacity: 0;
+  }
+
+  .stat-card-audit {
+    animation: fadeInUp 0.4s ease forwards;
+    animation-delay: calc(var(--card-index, 0) * 0.1s);
+    opacity: 0;
+  }
+
+  /* ===== CUSTOM SCROLLBAR ===== */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+</style>
+
+<!-- Admin Header -->
+<div class="admin-hero">
+  <div class="container">
+    <div class="row align-items-center text-light">
+      <div class="col-md-8">
+        <h1 class="display-5 mb-2">
+          <i class="bi bi-shield-lock me-2 text-light"></i>ផ្ទាំងគ្រប់គ្រង
+        </h1>
+        <p class="mb-0 opacity-90">
+          គ្រប់គ្រងអ្នកប្រើប្រាស់ និងតាមដានប្រសិទ្ធភាពប្រព័ន្ធ
+        </p>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <div class="alert alert-light d-inline-block mb-0">
+          <i class="bi bi-person-circle me-2"></i>
+          <strong>{{ current_user.username }}</strong>
+          <span class="badge bg-warning ms-2"
+            >{{ current_user.role|title }}</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Navigation Tabs -->
+  <ul class="nav nav-tabs mb-4 text-light" id="adminTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link active"
+        id="dashboard-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#dashboard"
+        type="button"
+        role="tab"
+      >
+        <i class="bi bi-speedometer2 me-1 text-light"></i> ផ្ទាំងគ្រប់គ្រង
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        id="users-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#users"
+        type="button"
+        role="tab"
+      >
+        <i class="bi bi-people me-1 text-light"></i> គ្រប់គ្រងអ្នកប្រើប្រាស់
+        <span class="badge bg-primary ms-1">{{ users|length }}</span>
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        id="audit-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#audit"
+        type="button"
+        role="tab"
+      >
+        <i class="bi bi-journal-text me-1 text-light"></i> កំណត់ហេតុស្វែងរក
+        <span class="badge bg-danger ms-1">{{ audit_logs|length }}</span>
+      </button>
+    </li>
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="tab-content" id="adminTabsContent">
+    <!-- Dashboard Tab -->
+    <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+      <!-- Quick Stats -->
+      <div class="row mb-4">
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-number">{{ users|length }}</div>
+            <div class="stat-label">
+              <i class="bi bi-people me-1"></i> អ្នកប្រើប្រាស់សរុប
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-number">{{ facts_count }}</div>
+            <div class="stat-label">
+              <i class="bi bi-database me-1"></i> ការពិត
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-number">{{ rules_count }}</div>
+            <div class="stat-label">
+              <i class="bi bi-journal-text me-1"></i> ច្បាប់
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-number">
+              {% if facts_count and rules_count %} {{ (facts_count +
+              rules_count) // 10 }} {% else %} 0 {% endif %}
+            </div>
+            <div class="stat-label">
+              <i class="bi bi-cpu me-1"></i> កម្រិត AI
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0">
+                <i class="bi bi-lightning me-2"></i>សកម្មភាពរហ័ស
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-3 col-6 mb-3">
+                  <a
+                    href="{{ url_for('facts.facts_new') }}"
+                    class="card text-decoration-none text-center h-100"
+                  >
+                    <div class="card-body">
+                      <i class="bi bi-plus-circle fs-1 text-primary mb-2"></i>
+                      <h6>បន្ថែមបញ្ហារថយន្ត</h6>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                  <a
+                    href="{{ url_for('rules.rules_new') }}"
+                    class="card text-decoration-none text-center h-100"
+                  >
+                    <div class="card-body">
+                      <i class="bi bi-journal-plus fs-1 text-success mb-2"></i>
+                      <h6>បន្ថែមច្បាប់</h6>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                  <a
+                    href="{{ url_for('inference.infer') }}"
+                    class="card text-decoration-none text-center h-100"
+                  >
+                    <div class="card-body">
+                      <i class="bi bi-search fs-1 text-warning mb-2"></i>
+                      <h6>ធ្វើការវិនិច្ឆ័យ</h6>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                  <a
+                    href="{{url_for('taxonomy.taxonomy_view') }}"
+                    class="card text-decoration-none text-center h-100"
+                  >
+                    <div class="card-body">
+                      <i class="bi bi-diagram-2 fs-1 text-info mb-2"></i>
+                      <h6>ចំណាត់ថ្នាក់</h6>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users Tab -->
+    <div class="tab-pane fade" id="users" role="tabpanel">
+      <div class="card">
+        <div
+          class="card-header d-flex justify-content-between align-items-center"
+        >
+          <h5 class="mb-0">
+            <i class="bi bi-person-badge me-2"></i>គ្រប់គ្រងអ្នកប្រើប្រាស់ ({{
+            users|length }} នាក់)
+          </h5>
+          <button
+            class="btn btn-sm btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#addUserModal"
+          >
+            <i class="bi bi-person-plus"></i> បន្ថែមអ្នកប្រើប្រាស់
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>លេខសម្គាល់</th>
+                  <th>ឈ្មោះអ្នកប្រើប្រាស់</th>
+                  <th>អ៊ីមែល</th>
+                  <th>តួនាទី</th>
+                  <th>ស្ថានភាព</th>
+                  <th>សកម្មភាព</th>
+                </tr>
+              </thead>
+              <tbody>
+                {# Sort users by ID in ascending order #} {% set sorted_users =
+                users|sort(attribute='id') %} {% for user in sorted_users %}
+                <tr>
+                  <td>
+                    <span
+                      class="user-id-badge {% if user.id == current_user.id %}current-user-badge{% endif %}"
+                    >
+                      {{ loop.index }}
+                    </span>
+                    {% if user.id == current_user.id %}
+                    <br /><small class="text-success fw-bold"
+                      >(បច្ចុប្បន្ន)</small
+                    >
+                    {% endif %}
+                  </td>
+                  <td>
+                    <strong>{{ user.username }}</strong>
+                  </td>
+                  <td>{{ user.email or '-' }}</td>
+                  <td>
+                    <form
+                      method="POST"
+                      action="{{url_for('admin.admin_update_user_role', user_id=user.id) }}"
+                      class="d-inline"
+                    >
+                    <select name="role" class="form-select form-select-sm" onchange="this.form.submit()">
+  {% for value, label in [('user', 'អ្នកប្រើប្រាស់'), ('expert', 'អ្នកជំនាញ'), ('admin', 'អ្នកគ្រប់គ្រង')] %}
+  <option value="{{ value }}" {{ 'selected' if user.role == value else '' }}>{{ label }}</option>
+  {% endfor %}
+</select>
+                    </form>
+                  </td>
+                  <td>
+                    {% if user.is_active %}
+                    <span class="badge bg-success">សកម្ម</span>
+                    {% else %}
+                    <span class="badge bg-danger">អសកម្ម</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      {% if user.id != current_user.id %}
+                      <!-- Toggle Active/Inactive -->
+                      <form
+                        method="POST"
+                        action="{{url_for('admin.admin_toggle_user_status', user_id=user.id) }}"
+                        class="d-inline"
+                      >
+                        {% if user.is_active %}
+                        <button
+                          type="submit"
+                          class="btn btn-warning"
+                          title="បិទអ្នកប្រើប្រាស់"
+                          onclick="
+                            return confirm(
+                              'តើអ្នកពិតជាចង់បិទអ្នកប្រើប្រាស់នេះមែនទេ?',
+                            );
+                          "
+                        >
+                          <i class="bi bi-person-slash"></i>
+                        </button>
+                        {% else %}
+                        <button
+                          type="submit"
+                          class="btn btn-success"
+                          title="បើកអ្នកប្រើប្រាស់"
+                          onclick="
+                            return confirm(
+                              'តើអ្នកពិតជាចង់បើកអ្នកប្រើប្រាស់នេះមែនទេ?',
+                            );
+                          "
+                        >
+                          <i class="bi bi-person-check"></i>
+                        </button>
+                        {% endif %}
+                      </form>
+
+                      <!-- Edit User -->
+                      <button
+                        type="button"
+                        class="btn btn-primary edit-user-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editUserModal"
+                        data-user-id="{{ user.id }}"
+                        data-username="{{ user.username }}"
+                        data-email="{{ user.email or '' }}"
+                        title="កែសម្រួលអ្នកប្រើប្រាស់"
+                      >
+                        <i class="bi bi-pencil"></i>
+                      </button>
+
+                      <!-- Delete User -->
+                      <button
+                        type="button"
+                        class="btn btn-danger delete-user-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteUserModal"
+                        data-user-id="{{ user.id }}"
+                        data-username="{{ user.username }}"
+                        title="លុបអ្នកប្រើប្រាស់"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                      {% else %}
+                      <span class="text-muted small"
+                        >អ្នកប្រើប្រាស់បច្ចុប្បន្ន</span
+                      >
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audit Logs Tab -->
+    <div class="tab-pane fade" id="audit" role="tabpanel">
+      <div class="card">
+        <div
+          class="card-header d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <h5 class="mb-0">
+              <i class="bi bi-shield-check me-2"></i>កំណត់ហេតុស្វែងរក
+            </h5>
+            <p class="text-light mb-0 small">
+              <i class="bi bi-info-circle me-1 text-light"></i
+              >កំណត់ហេតុសកម្មភាពអ្នកប្រើប្រាស់ទាំងអស់
+            </p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-info" id="refreshAuditLogs">
+              <i class="bi bi-arrow-clockwise me-1"></i>ផ្ទុកឡើងវិញ
+            </button>
+            <button
+              class="btn btn-sm btn-outline-danger"
+              id="clearAuditLogs"
+              data-bs-toggle="modal"
+              data-bs-target="#confirmClearLogs"
+            >
+              <i class="bi bi-trash me-1"></i>សម្អាត
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="card-body border-bottom">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">
+                <i class="bi bi-filter me-1"></i>សកម្មភាព
+              </label>
+              <select class="form-select form-select-sm" id="auditActionFilter">
+                <option value="all">ទាំងអស់</option>
+                <option value="CREATE">បង្កើត</option>
+                <option value="UPDATE">កែសម្រួល</option>
+                <option value="DELETE">លុប</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">
+                <i class="bi bi-table me-1"></i>តារាង
+              </label>
+              <select class="form-select form-select-sm" id="auditTableFilter">
+                <option value="all">ទាំងអស់</option>
+                <option value="users">អ្នកប្រើប្រាស់</option>
+                <option value="facts">ការពិត</option>
+                <option value="rules">ច្បាប់</option>
+                <option value="history">ប្រវត្តិ</option>
+                <option value="taxonomy">ចំណាត់ថ្នាក់</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">
+                <i class="bi bi-search me-1"></i>ស្វែងរក
+              </label>
+              <div class="input-group input-group-sm">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="auditSearch"
+                  placeholder="ស្វែងរកឈ្មោះអ្នកប្រើ ឬទិន្នន័យ..."
+                />
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  id="clearSearch"
+                >
+                  <i class="bi bi-x"></i>
+                </button>
+              </div>
+            </div>
+            <!-- <div class="col-md-2">
+                            <div class="d-grid">
+                                <button class="btn btn-sm btn-outline-success" id="exportAllLogs">
+                                    <i class="bi bi-download me-1"></i>នាំចេញទាំងអស់
+                                </button>
+                            </div>
+                        </div> -->
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="row mt-3">
+            <div class="col-12">
+              <div class="d-flex flex-wrap gap-3">
+                <div class="audit-stat-box">
+                  <div class="stat-icon">
+                    <i class="bi bi-journal-text"></i>
+                  </div>
+                  <div class="stat-info">
+                    <div class="stat-number" id="totalLogs">
+                      {{ audit_logs|length }}
+                    </div>
+                    <div class="stat-label">សរុប</div>
+                  </div>
+                </div>
+                <div class="audit-stat-box">
+                  <div class="stat-icon bg-success">
+                    <i class="bi bi-plus-circle"></i>
+                  </div>
+                  <div class="stat-info">
+                    <div class="stat-number" id="createCount">0</div>
+                    <div class="stat-label">បង្កើត</div>
+                  </div>
+                </div>
+                <div class="audit-stat-box">
+                  <div class="stat-icon bg-primary">
+                    <i class="bi bi-pencil"></i>
+                  </div>
+                  <div class="stat-info">
+                    <div class="stat-number" id="updateCount">0</div>
+                    <div class="stat-label">កែសម្រួល</div>
+                  </div>
+                </div>
+                <div class="audit-stat-box">
+                  <div class="stat-icon bg-danger">
+                    <i class="bi bi-trash"></i>
+                  </div>
+                  <div class="stat-info">
+                    <div class="stat-number" id="deleteCount">0</div>
+                    <div class="stat-label">លុប</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Logs Table -->
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table
+              class="table table-hover table-striped mb-0"
+              id="auditLogsTable"
+            >
+              <thead class="table-dark">
+                <tr>
+                  <th width="60">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="selectAllAuditLogs"
+                    />
+                  </th>
+                  <th width="50">លេខ</th>
+                  <th width="150">អ្នកប្រើប្រាស់</th>
+                  <th width="120">សកម្មភាព</th>
+                  <th width="100">តារាង</th>
+                  <th width="100">លេខសម្គាល់</th>
+                  <th>ទិន្នន័យ</th>
+                  <th width="150">ពេលវេលា</th>
+                  <th width="100">សកម្មភាព</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% if audit_logs %} {% for log in
+                audit_logs|sort(attribute='created_at') %}
+                <tr
+                  class="audit-log-row"
+                  data-action="{{ log.action }}"
+                  data-table="{{ log.table_name }}"
+                  data-search="{{ (log.username or '') ~ ' ' ~ log.action ~ ' ' ~ log.table_name ~ ' ' ~ (log.record_id or '') }}"
+                >
+                  <td>
+                    <input
+                      type="checkbox"
+                      class="form-check-input log-checkbox"
+                      value="{{ log.id }}"
+                    />
+                  </td>
+                  <td class="text-center">{{ loop.index }}</td>
+                  <!-- In your audit logs table section, update the user information column -->
+                  <!-- In the audit logs table, update the user cell (around line 400-420) -->
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="user-avatar-small me-2">
+                        {{ (log.username or 'N')[0]|upper }}
+                      </div>
+                      <div>
+                        <div class="fw-bold">
+                          {{ log.username or 'មិនស្គាល់' }}
+                        </div>
+                        <!-- Calculate display ID based on sorted_users -->
+                        {% set display_id = 0 %} {% for user in sorted_users %}
+                        {% if user.id == log.user_id %} {% set display_id =
+                        loop.index %} {% endif %} {% endfor %}
+                        <small class="text-muted"
+                          >ID: {{ display_id if display_id > 0 else 'N/A'
+                          }}</small
+                        >
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span
+                      class="badge {% if log.action == 'CREATE' %}bg-success{% elif log.action == 'UPDATE' %}bg-primary{% else %}bg-danger{% endif %}"
+                    >
+                      <i
+                        class="bi {% if log.action == 'CREATE' %}bi-plus-circle {% elif log.action == 'UPDATE' %}bi-pencil {% else %}bi-trash{% endif %} me-1"
+                      >
+                      </i>
+                      {% if log.action == 'CREATE' %}បង្កើត {% elif log.action
+                      == 'UPDATE' %}កែសម្រួល {% elif log.action == 'DELETE'
+                      %}លុប {% else %}{{ log.action }}{% endif %}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="badge bg-info">
+                      <i class="bi bi-table me-1"></i>
+                      {{ log.table_name }}
+                    </span>
+                  </td>
+                  <td>
+                    <code class="small"
+                      >{{ log.record_id|default('N/A', true) }}</code
+                    >
+                  </td>
+                  <td>
+                    <div class="data-preview-container">
+                      {% if log.old_value or log.new_value %}
+                      <div class="d-flex gap-2">
+                        {% if log.old_value %}
+                        <div
+                          class="data-change old-data"
+                          data-bs-toggle="tooltip"
+                          title="តម្លៃចាស់"
+                        >
+                          <i class="bi bi-arrow-left text-danger"></i>
+                          <span class="small">ចាស់</span>
+                        </div>
+                        {% endif %} {% if log.new_value %}
+                        <div
+                          class="data-change new-data"
+                          data-bs-toggle="tooltip"
+                          title="តម្លៃថ្មី"
+                        >
+                          <i class="bi bi-arrow-right text-success"></i>
+                          <span class="small">ថ្មី</span>
+                        </div>
+                        {% endif %}
+                      </div>
+                      {% else %}
+                      <span class="text-muted small">គ្មានការផ្លាស់ប្តូរ</span>
+                      {% endif %}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="timestamp-cell">
+                      <div class="small text-nowrap">
+                        <i class="bi bi-calendar3 me-1"></i>
+                        {% if log.created_at %} {{
+                        log.created_at.strftime('%d/%m/%Y') }} {% else %}
+                        មិនស្គាល់ {% endif %}
+                      </div>
+                      <div class="small text-muted">
+                        <i class="bi bi-clock me-1"></i>
+                        {% if log.created_at %} {{
+                        log.created_at.strftime('%H:%M') }} {% else %} -- {%
+                        endif %}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <!-- Update the button attributes to include user display ID -->
+                      <!-- Update the view-details-btn (around line 470) -->
+                     <button
+  class="btn btn-outline-primary view-details-btn"
+  data-log-id="{{ log.id }}"
+  data-log-username="{{ log.username|default('មិនស្គាល់', true) }}"
+  data-log-action="{{ log.action|default('មិនស្គាល់', true) }}"
+  data-log-table="{{ log.table_name|default('មិនមាន', true) }}"
+  data-log-record="{{ log.record_id|default('មិនមាន', true) }}"
+  data-log-useragent="{{ log.user_agent|default('មិនស្គាល់', true) }}"
+  data-log-oldvalue="{% if log.old_value %}{% if log.old_value is string %}{{ log.old_value|escape }}{% else %}{{ log.old_value|tojson|forceescape }}{% endif %}{% else %}null{% endif %}"
+  data-log-newvalue="{% if log.new_value %}{% if log.new_value is string %}{{ log.new_value|escape }}{% else %}{{ log.new_value|tojson|forceescape }}{% endif %}{% else %}null{% endif %}"
+  data-log-time="{% if log.created_at %}{{ log.created_at.isoformat() }}{% else %}null{% endif %}"
+  data-log-userid="{{ log.user_id|default('0', true) }}"
+  data-log-display-id="N/A"
+  title="មើលលម្អិត"
+>
+  <i class="bi bi-eye"></i>
+</button>
+                      <button
+                        class="btn btn-outline-danger delete-log-btn"
+                        data-log-id="{{ log.id }}"
+                        data-log-username="{{ log.username }}"
+                        title="លុប"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %} {% else %}
+                <tr>
+                  <td colspan="9">
+                    <div class="text-center py-5">
+                      <div class="empty-state">
+                        <div
+                          class="empty-state-icon bg-light rounded-circle p-4 d-inline-block mb-4"
+                        >
+                          <i class="bi bi-journal-x display-4 text-muted"></i>
+                        </div>
+                        <h4 class="fw-bold text-muted mb-3">មិនមានកំណត់ហេតុ</h4>
+                        <p class="text-muted mb-4">
+                          មិនទាន់មានសកម្មភាពណាមួយត្រូវបានកត់ត្រា
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {% if audit_logs %}
+        <div class="card-footer">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="selectAllAuditLogsFooter"
+                />
+                <label
+                  class="form-check-label small"
+                  for="selectAllAuditLogsFooter"
+                >
+                  ជ្រើសរើសទាំងអស់ (<span id="selectedCount">0</span> ជ្រើសរើស)
+                </label>
+              </div>
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-success" id="exportSelectedLogs">
+                  <i class="bi bi-download me-1"></i>នាំចេញដែលបានជ្រើស
+                </button>
+                <button class="btn btn-outline-danger" id="deleteSelectedLogs">
+                  <i class="bi bi-trash me-1"></i>លុបដែលបានជ្រើស
+                </button>
+              </div>
+            </div>
+            <div>
+              <span class="text-muted small">
+                <i class="bi bi-info-circle me-1"></i>បង្ហាញ
+                <span id="showingCount">{{ audit_logs|length }}</span> កំណត់ហេតុ
+              </span>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Log Details Modal -->
+<div class="modal fade" id="logDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content text-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-journal-text me-2"></i>ព័ត៌មានលម្អិតកំណត់ហេតុ
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label small text-muted">អ្នកប្រើប្រាស់</label>
+              <div class="form-control bg-light" id="detailUsername">-</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">សកម្មភាព</label>
+              <div class="form-control bg-light" id="detailAction">-</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">តារាង</label>
+              <div class="form-control bg-light" id="detailTable">-</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label small text-muted"
+                >លេខសម្គាល់កំណត់ត្រា</label
+              >
+              <div class="form-control bg-light" id="detailRecordId">-</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">ពេលវេលា</label>
+              <div class="form-control bg-light" id="detailTime">-</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-muted">ប្រភេទសកម្មភាព</label>
+              <div class="form-control bg-light" id="detailActionType">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Old/New Values Section - Initially hidden -->
+        <div id="dataChangesSection" style="display: none">
+          <div class="row mt-3">
+            <div class="col-md-6" id="oldValueSection">
+              <div class="card">
+                <div class="card-header bg-light">
+                  <h6 class="mb-0">
+                    <i class="bi bi-arrow-left text-danger me-2"></i>តម្លៃចាស់
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <pre class="mb-0 log-pre" id="detailOldValue">
+មិនមានទិន្នន័យ</pre
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6" id="newValueSection">
+              <div class="card">
+                <div class="card-header bg-light">
+                  <h6 class="mb-0">
+                    <i class="bi bi-arrow-right text-success me-2"></i>តម្លៃថ្មី
+                  </h6>
+                </div>
+                <div class="card-body">
+                  <pre class="mb-0 log-pre" id="detailNewValue">
+មិនមានទិន្នន័យ</pre
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Show message for other actions -->
+        <div id="noDataChangesSection" style="display: none">
+          <div class="alert alert-info mt-3">
+            <i class="bi bi-info-circle me-2"></i>
+            សកម្មភាពនេះមិនមានការផ្លាស់ប្តូរទិន្នន័យ
+          </div>
+        </div>
+
+        <div class="mt-3" id="detailUserAgentSection" style="display: none">
+          <label class="form-label small text-muted">ឧបករណ៍ប្រើប្រាស់</label>
+          <div
+            class="form-control bg-light"
+            id="detailUserAgent"
+            style="font-size: 0.85rem"
+          >
+            -
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x-circle me-1"></i>បិទ
+        </button>
+        <button type="button" class="btn btn-primary" id="exportCurrentLogBtn">
+          <i class="bi bi-download me-1"></i>នាំចេញ
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div
+  class="modal fade"
+  id="confirmDeleteLogModal"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog text-dark">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">
+          <i class="bi bi-exclamation-triangle me-2"></i>បញ្ជាក់ការលុប
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteLogMessage">តើអ្នកពិតជាចង់លុបកំណត់ហេតុនេះមែនទេ?</p>
+        <p class="text-muted small mb-0">
+          <i class="bi bi-info-circle me-1"></i>សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x me-1"></i>បោះបង់
+        </button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteLogBtn">
+          <i class="bi bi-trash me-1"></i>លុប
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Clear All Logs Modal -->
+<div class="modal fade" id="confirmClearLogs" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">
+          <i class="bi bi-exclamation-triangle me-2"></i>សម្អាតកំណត់ហេតុទាំងអស់
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p>តើអ្នកពិតជាចង់លុបកំណត់ហេតុទាំងអស់មែនទេ?</p>
+        <div class="alert alert-warning">
+          <i class="bi bi-exclamation-octagon me-2"></i>
+          សកម្មភាពនេះនឹងលុបកំណត់ហេតុសុវត្ថិភាពទាំងអស់ ហើយមិនអាចត្រឡប់វិញបានទេ។
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x me-1"></i>បោះបង់
+        </button>
+        <button type="button" class="btn btn-danger" id="confirmClearAllBtn">
+          <i class="bi bi-trash me-1"></i>លុបទាំងអស់
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-dark">បន្ថែមអ្នកប្រើប្រាស់ថ្មី</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <form
+        method="POST"
+        action="{{ url_for('admin.admin_add_user') }}"
+        id="addUserForm"
+      >
+        <div class="modal-body text-dark">
+          <div class="mb-3">
+            <label class="form-label">ឈ្មោះអ្នកប្រើប្រាស់ *</label>
+            <input type="text" name="username" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">អ៊ីមែល</label>
+            <input type="email" name="email" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">ពាក្យសម្ងាត់ *</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">បញ្ជាក់ពាក្យសម្ងាត់ *</label>
+            <input
+              type="password"
+              name="confirm_password"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">តួនាទី *</label>
+            <select name="role" class="form-control" required>
+              <option value="user">អ្នកប្រើប្រាស់</option>
+              <option value="expert">អ្នកជំនាញ</option>
+              <option value="admin">អ្នកគ្រប់គ្រង</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            បោះបង់
+          </button>
+          <button type="submit" class="btn btn-success">
+            បន្ថែមអ្នកប្រើប្រាស់
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-dark">កែសម្រួលអ្នកប្រើប្រាស់</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <form
+        method="POST"
+        action="{{url_for('admin.admin_edit_user') }}"
+        id="editUserForm"
+      >
+        <input type="hidden" id="edit_user_id" name="user_id" />
+        <div class="modal-body text-dark">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">លេខសម្គាល់អ្នកប្រើ</label>
+              <input
+                type="text"
+                id="edit_user_id_display"
+                class="form-control"
+                readonly
+                disabled
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">ឈ្មោះអ្នកប្រើប្រាស់ *</label>
+              <input
+                type="text"
+                id="edit_username"
+                name="username"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">អ៊ីមែល</label>
+            <input
+              type="email"
+              id="edit_email"
+              name="email"
+              class="form-control"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label"
+              >ពាក្យសម្ងាត់ថ្មី
+              (ទុកទទេដើម្បីរក្សាពាក្យសម្ងាត់បច្ចុប្បន្ន)</label
+            >
+            <input type="password" name="password" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</label>
+            <input
+              type="password"
+              name="confirm_password"
+              class="form-control"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            បោះបង់
+          </button>
+          <button type="submit" class="btn btn-primary">
+            រក្សាទុកការផ្លាស់ប្តូរ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete User Modal -->
+<div class="modal fade" id="deleteUserModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-dark">លុបអ្នកប្រើប្រាស់</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <form
+        method="POST"
+        action="{{ url_for('admin.admin_delete_user')}}"
+        id="deleteUserForm"
+      >
+        <input type="hidden" id="delete_user_id" name="user_id" />
+        <div class="modal-body">
+          <div class="alert alert-danger text-dark">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>ការព្រមាន: សកម្មភាពនេះមិនអាចត្រឡប់មកវិញបានទេ!</strong>
+          </div>
+          <p class="text-danger">តើអ្នកប្រាកដជាចង់លុបអ្នកប្រើប្រាស់នេះទេ?</p>
+          <div class="card mb-3">
+            <div class="card-body">
+              <p>
+                <strong>លេខសម្គាល់អ្នកប្រើ:</strong> #<span
+                  id="delete_user_id_display"
+                ></span>
+              </p>
+              <p>
+                <strong>ឈ្មោះអ្នកប្រើប្រាស់:</strong>
+                <span id="delete_username"></span>
+              </p>
+              <p class="text-danger mb-0">
+                <i class="bi bi-info-circle me-1"></i>
+                ទិន្នន័យទាំងអស់ដែលទាក់ទងនឹងអ្នកប្រើប្រាស់នេះនឹងត្រូវបានលុបជាអចិន្ត្រៃយ៍។
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            បោះបង់
+          </button>
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash me-1"></i>លុបអ្នកប្រើប្រាស់ជាអចិន្ត្រៃយ៍
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Edit User Modal
+    const editUserModal = document.getElementById("editUserModal");
+    if (editUserModal) {
+      editUserModal.addEventListener("show.bs.modal", function (event) {
+        const button = event.relatedTarget;
+        const userId = button.getAttribute("data-user-id");
+        const username = button.getAttribute("data-username");
+        const email = button.getAttribute("data-email");
+
+        document.getElementById("edit_user_id").value = userId;
+        document.getElementById("edit_user_id_display").value = "#" + userId;
+        document.getElementById("edit_username").value = username;
+        document.getElementById("edit_email").value = email;
+      });
+    }
+
+    // Delete User Modal
+    const deleteUserModal = document.getElementById("deleteUserModal");
+    if (deleteUserModal) {
+      deleteUserModal.addEventListener("show.bs.modal", function (event) {
+        const button = event.relatedTarget;
+        const userId = button.getAttribute("data-user-id");
+        const username = button.getAttribute("data-username");
+
+        document.getElementById("delete_user_id").value = userId;
+        document.getElementById("delete_user_id_display").textContent = userId;
+        document.getElementById("delete_username").textContent = username;
+      });
+    }
+
+    // Password confirmation validation
+    const addUserForm = document.getElementById("addUserForm");
+    if (addUserForm) {
+      addUserForm.addEventListener("submit", function (event) {
+        const password = this.querySelector('[name="password"]').value;
+        const confirmPassword = this.querySelector(
+          '[name="confirm_password"]',
+        ).value;
+
+        if (password !== confirmPassword) {
+          event.preventDefault();
+          showNotification("ពាក្យសម្ងាត់មិនដូចគ្នា!", "error");
+          return false;
+        }
+
+        if (password.length < 6) {
+          event.preventDefault();
+          showNotification(
+            "ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ ៦ តួអក្សរ!",
+            "error",
+          );
+          return false;
+        }
+      });
+    }
+
+    // Edit form validation
+    const editUserForm = document.getElementById("editUserForm");
+    if (editUserForm) {
+      editUserForm.addEventListener("submit", function (event) {
+        const password = this.querySelector('[name="password"]').value;
+        const confirmPassword = this.querySelector(
+          '[name="confirm_password"]',
+        ).value;
+
+        if (password && password !== confirmPassword) {
+          event.preventDefault();
+          showNotification("ពាក្យសម្ងាត់ថ្មីមិនដូចគ្នា!", "error");
+          return false;
+        }
+
+        if (password && password.length < 6) {
+          event.preventDefault();
+          showNotification(
+            "ពាក្យសម្ងាត់ថ្មីត្រូវតែមានយ៉ាងហោចណាស់ ៦ តួអក្សរ!",
+            "error",
+          );
+          return false;
+        }
+      });
+    }
+
+    // Delete form confirmation
+    const deleteUserForm = document.getElementById("deleteUserForm");
+    if (deleteUserForm) {
+      deleteUserForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (confirm("តើអ្នកពិតជាចង់លុបអ្នកប្រើប្រាស់នេះជាអចិន្ត្រៃយ៍មែនទេ?")) {
+          this.submit();
+        }
+      });
+    }
+
+    // Tab persistence
+    const hash = window.location.hash;
+    if (hash) {
+      const tab = document.querySelector(`[data-bs-target="${hash}"]`);
+      if (tab) {
+        new bootstrap.Tab(tab).show();
+      }
+    }
+
+    // Update URL when tab changes
+    document.querySelectorAll("#adminTabs button").forEach((tab) => {
+      tab.addEventListener("shown.bs.tab", function (event) {
+        window.location.hash = event.target.getAttribute("data-bs-target");
+      });
+    });
+
+    // ==================== AUDIT LOGS FUNCTIONALITY ====================
+    // Refresh audit logs
+    document
+      .getElementById("refreshAuditLogs")
+      ?.addEventListener("click", function () {
+        location.reload();
+      });
+
+    // Export all logs
+    document
+      .getElementById("exportAllLogs")
+      ?.addEventListener("click", function () {
+        window.open("/admin/audit/export-batch", "_blank");
+      });
+
+    // Select all checkbox functionality
+    document
+      .getElementById("selectAllAuditLogs")
+      ?.addEventListener("change", function () {
+        const checkboxes = document.querySelectorAll(".log-checkbox");
+        checkboxes.forEach((checkbox) => {
+          checkbox.checked = this.checked;
+        });
+        updateSelectedCount();
+      });
+
+    document
+      .getElementById("selectAllAuditLogsFooter")
+      ?.addEventListener("change", function () {
+        const checkboxes = document.querySelectorAll(".log-checkbox");
+        const mainCheckbox = document.getElementById("selectAllAuditLogs");
+        checkboxes.forEach((checkbox) => {
+          checkbox.checked = this.checked;
+        });
+        if (mainCheckbox) {
+          mainCheckbox.checked = this.checked;
+        }
+        updateSelectedCount();
+      });
+
+    // Update selected count function
+    function updateSelectedCount() {
+      const selected = document.querySelectorAll(".log-checkbox:checked");
+      const selectedCount = document.getElementById("selectedCount");
+      if (selectedCount) {
+        selectedCount.textContent = selected.length;
+      }
+    }
+
+    // Export selected logs
+    document
+      .getElementById("exportSelectedLogs")
+      ?.addEventListener("click", function () {
+        const selected = document.querySelectorAll(".log-checkbox:checked");
+        if (selected.length === 0) {
+          showNotification("សូមជ្រើសរើសកំណត់ហេតុដើម្បីនាំចេញ", "warning");
+          return;
+        }
+
+        const logIds = Array.from(selected).map((cb) => cb.value);
+        const url = `/admin/audit/export-batch?ids=${logIds.join(",")}`;
+        window.open(url, "_blank");
+      });
+
+    // Delete selected logs
+    document
+      .getElementById("deleteSelectedLogs")
+      ?.addEventListener("click", function () {
+        const selected = document.querySelectorAll(".log-checkbox:checked");
+        if (selected.length === 0) {
+          showNotification("សូមជ្រើសរើសកំណត់ហេតុដើម្បីលុប", "warning");
+          return;
+        }
+
+        if (
+          confirm(
+            `តើអ្នកពិតជាចង់លុប ${selected.length} កំណត់ហេតុដែលបានជ្រើសរើសមែនទេ?`,
+          )
+        ) {
+          const logIds = Array.from(selected).map((cb) => cb.value);
+
+          fetch("/admin/audit/delete-batch", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCSRFToken(),
+            },
+            body: JSON.stringify({ log_ids: logIds }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.success) {
+                // Remove selected rows
+                selected.forEach((checkbox) => {
+                  const row = checkbox.closest(".audit-log-row");
+                  if (row) {
+                    row.style.opacity = "0.5";
+                    setTimeout(() => {
+                      row.remove();
+                    }, 300);
+                  }
+                });
+
+                // Reset checkboxes
+                document.getElementById("selectAllAuditLogs").checked = false;
+                document.getElementById("selectAllAuditLogsFooter").checked =
+                  false;
+
+                showNotification(
+                  `${data.deleted || selected.length} កំណត់ហេតុត្រូវបានលុបដោយជោគជ័យ`,
+                  "success",
+                );
+                updateAuditStats();
+                updateSelectedCount();
+              } else {
+                showNotification(
+                  "មិនអាចលុបកំណត់ហេតុបាន: " + (data.error || ""),
+                  "error",
+                );
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              showNotification("មានបញ្ហាក្នុងការលុបកំណត់ហេតុ", "error");
+            });
+        }
+      });
+
+    // Initialize tooltips for data change indicators
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
+      new bootstrap.Tooltip(el);
+    });
+
+    // Update audit stats function for table layout
+    function updateAuditStats() {
+      const rows = document.querySelectorAll(".audit-log-row");
+      let createCount = 0,
+        updateCount = 0,
+        deleteCount = 0;
+
+      rows.forEach((row) => {
+        const action = row.getAttribute("data-action");
+        if (action === "CREATE") createCount++;
+        else if (action === "UPDATE") updateCount++;
+        else if (action === "DELETE") deleteCount++;
+      });
+
+      document.getElementById("createCount").textContent = createCount;
+      document.getElementById("updateCount").textContent = updateCount;
+      document.getElementById("deleteCount").textContent = deleteCount;
+      document.getElementById("totalLogs").textContent = rows.length;
+      document.getElementById("showingCount").textContent = rows.length;
+    }
+
+    // Initialize audit stats
+    updateAuditStats();
+
+    // View Details for Audit Logs
+    document.addEventListener("click", function (e) {
+      if (e.target.closest(".view-details-btn")) {
+        const button = e.target.closest(".view-details-btn");
+        showLogDetails(button);
+      }
+
+      if (e.target.closest(".delete-log-btn")) {
+        const button = e.target.closest(".delete-log-btn");
+        confirmDeleteLog(button);
+      }
+    });
+
+    // Helper function to get user display ID from user table
+    function getUserDisplayId(userId) {
+      // Look for the user in the users table
+      const userRows = document.querySelectorAll("#usersTable tbody tr");
+      for (const row of userRows) {
+        // Get the displayed ID from the first column (loop.index)
+        const userBadge = row.querySelector(".user-id-badge");
+        if (userBadge) {
+          const displayId = userBadge.textContent.trim();
+          // Find the user by checking the username in the second column
+          const usernameCell = row.querySelector("td:nth-child(2) strong");
+          if (usernameCell) {
+            // If we need to match by actual user ID, we should store it in a data attribute
+            const rowUserId = row.getAttribute("data-user-id");
+            if (rowUserId && rowUserId == userId) {
+              return displayId;
+            }
+          }
+        }
+      }
+      return "N/A";
+    }
+
+    // Main function to show log details
+    function showLogDetails(button) {
+      // Get data from button attributes
+      const username = button.getAttribute("data-log-username");
+      const action = button.getAttribute("data-log-action");
+      const table = button.getAttribute("data-log-table");
+      const recordId = button.getAttribute("data-log-record");
+      const time = button.getAttribute("data-log-time");
+      const userAgent = button.getAttribute("data-log-useragent");
+      const userId = button.getAttribute("data-log-userid");
+      // Get the DISPLAY ID (loop.index from user table)
+      const displayId = button.getAttribute("data-log-display-id");
+
+      // Parse JSON data
+      let oldValue = null;
+      let newValue = null;
+
+      try {
+        const oldValueStr = button.getAttribute("data-log-oldvalue");
+        const newValueStr = button.getAttribute("data-log-newvalue");
+
+        oldValue = parseAuditValue(oldValueStr);
+        newValue = parseAuditValue(newValueStr);
+      } catch (e) {
+        console.error("Error parsing JSON:", e);
+        oldValue = null;
+        newValue = null;
+      }
+
+      // Translate action and table names to Khmer
+      const actionTranslations = {
+        CREATE: "បង្កើត",
+        UPDATE: "កែសម្រួល",
+        DELETE: "លុប",
+        LOGIN: "ចូលប្រើ",
+        LOGOUT: "ចាកចេញ",
+        READ: "អាន",
+      };
+
+      const tableTranslations = {
+        users: "អ្នកប្រើប្រាស់",
+        facts: "ការពិត",
+        rules: "ច្បាប់",
+        history: "ប្រវត្តិ",
+        taxonomy: "ចំណាត់ថ្នាក់",
+        audit_log: "កំណត់ហេតុ",
+      };
+
+      const translatedAction = actionTranslations[action] || action;
+      const translatedTable = tableTranslations[table] || table;
+
+      // Display using the DISPLAY ID (loop.index)
+      const usernameElement = document.getElementById("detailUsername");
+      usernameElement.innerHTML = `
+        <div class="d-flex align-items-center mb-2">
+            <div class="user-avatar-small me-2">
+                ${(username || "មិនស្គាល់")[0].toUpperCase()}
+            </div>
+            <div>
+                <strong>${username || "មិនស្គាល់"}</strong>
+                <br>
+                <small class="text-muted">លេខសម្គាល់អ្នកប្រើ: <span class="badge bg-primary">${displayId}</span></small>
+            </div>
+        </div>
+        <div class="mt-2">
+            <small class="text-muted">ព័ត៌មានពីតារាងអ្នកប្រើប្រាស់:</small>
+            <br>
+            <small>លេខសម្គាល់: ${displayId}</small>
+            <br>
+            <small>ឈ្មោះ: ${username || "មិនស្គាល់"}</small>
+            <br>
+            <small>អត្តសញ្ញាណតាមប្រព័ន្ធ: ${userId || "N/A"}</small>
+        </div>
+    `;
+
+      document.getElementById("detailAction").textContent =
+        translatedAction || "មិនស្គាល់";
+      document.getElementById("detailTable").textContent =
+        translatedTable || "មិនមាន";
+      document.getElementById("detailRecordId").textContent =
+        recordId || "មិនមាន";
+      document.getElementById("detailActionType").textContent =
+        translatedAction || "មិនស្គាល់";
+
+      // Format and display time
+      if (time) {
+        try {
+          const date = new Date(time);
+          if (!isNaN(date.getTime())) {
+            const options = {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: false,
+            };
+            document.getElementById("detailTime").textContent =
+              date.toLocaleDateString("km-KH", options);
+          } else {
+            document.getElementById("detailTime").textContent = time;
+          }
+        } catch (e) {
+          document.getElementById("detailTime").textContent = time;
+        }
+      } else {
+        document.getElementById("detailTime").textContent = "មិនស្គាល់";
+      }
+
+      // Show/hide data changes section based on action type
+      const dataChangesSection = document.getElementById("dataChangesSection");
+      const noDataChangesSection = document.getElementById(
+        "noDataChangesSection",
+      );
+
+      // Actions that should show data changes
+      const dataChangeActions = ["CREATE", "UPDATE", "DELETE"];
+
+      if (dataChangeActions.includes(action) && (oldValue || newValue)) {
+        // Show data changes section
+        dataChangesSection.style.display = "block";
+        noDataChangesSection.style.display = "none";
+
+        // Format and display data
+        const formattedOldValue = formatDataForDisplay(oldValue);
+        const formattedNewValue = formatDataForDisplay(newValue);
+
+        // Show/hide sections based on data availability
+        const oldValueSection = document.getElementById("oldValueSection");
+        const newValueSection = document.getElementById("newValueSection");
+
+        if (oldValue && Object.keys(oldValue).length > 0) {
+          oldValueSection.style.display = "block";
+          document.getElementById("detailOldValue").textContent =
+            formattedOldValue;
+        } else {
+          oldValueSection.style.display = "none";
+        }
+
+        if (newValue && Object.keys(newValue).length > 0) {
+          newValueSection.style.display = "block";
+          document.getElementById("detailNewValue").textContent =
+            formattedNewValue;
+        } else {
+          newValueSection.style.display = "none";
+        }
+
+        // If no data at all, show message
+        if (
+          (!oldValue || Object.keys(oldValue).length === 0) &&
+          (!newValue || Object.keys(newValue).length === 0)
+        ) {
+          dataChangesSection.style.display = "none";
+          noDataChangesSection.style.display = "block";
+        }
+      } else {
+        // Hide data changes section for other actions
+        dataChangesSection.style.display = "none";
+        noDataChangesSection.style.display = "block";
+      }
+
+      // User Agent (Browser information)
+      const userAgentSection = document.getElementById(
+        "detailUserAgentSection",
+      );
+      if (
+        userAgent &&
+        userAgent !== "null" &&
+        userAgent !== "undefined" &&
+        userAgent !== ""
+      ) {
+        userAgentSection.style.display = "block";
+
+        // Try to parse user agent for better display
+        let userAgentText = userAgent;
+        if (userAgent.includes("Chrome")) userAgentText = "Google Chrome";
+        else if (userAgent.includes("Firefox"))
+          userAgentText = "Mozilla Firefox";
+        else if (userAgent.includes("Safari") && !userAgent.includes("Chrome"))
+          userAgentText = "Safari";
+        else if (userAgent.includes("Edge")) userAgentText = "Microsoft Edge";
+        else if (userAgent.includes("Opera")) userAgentText = "Opera";
+
+        document.getElementById("detailUserAgent").textContent = userAgentText;
+      } else {
+        userAgentSection.style.display = "none";
+      }
+
+      // Set export button
+      const logId = button.getAttribute("data-log-id");
+      const exportBtn = document.getElementById("exportCurrentLogBtn");
+      if (exportBtn) {
+        exportBtn.onclick = function () {
+          exportLog(logId);
+        };
+      }
+
+      // Show modal
+      const modal = new bootstrap.Modal(
+        document.getElementById("logDetailsModal"),
+      );
+      modal.show();
+    }
+
+    function formatDataForDisplay(data) {
+      if (!data || Object.keys(data).length === 0) {
+        return "មិនមានទិន្នន័យ";
+      }
+
+      // If data is already a string (might be JSON string), try to parse it
+      if (typeof data === "string") {
+        try {
+          // Try to parse as JSON first
+          const parsed = JSON.parse(data);
+          return formatDataForDisplay(parsed);
+        } catch (e) {
+          // If not JSON, return as is
+          return data;
+        }
+      }
+
+      // If data is an array, format each item
+      if (Array.isArray(data)) {
+        return data.map((item) => formatDataForDisplay(item)).join("\n");
+      }
+
+      // If data is a plain object, format key-value pairs
+      if (typeof data === "object" && data !== null) {
+        const translations = {
+          id: "លេខសម្គាល់",
+          timestamp: "ពេលវេលា",
+          observations: "ការសង្កេត",
+          expanded_obs: "ការពង្រីកការសង្កេត",
+          results: "លទ្ធផល",
+          user_id: "លេខសម្គាល់អ្នកប្រើ",
+          username: "ឈ្មោះអ្នកប្រើប្រាស់",
+          email: "អ៊ីមែល",
+          role: "តួនាទី",
+          is_active: "ស្ថានភាព",
+          created_by: "បង្កើតដោយ",
+          table_name: "តារាង",
+          action: "សកម្មភាព",
+          record_id: "លេខសម្គាល់កំណត់ត្រា",
+          old_value: "តម្លៃចាស់",
+          new_value: "តម្លៃថ្មី",
+          ip_address: "អាសយដ្ឋាន IP",
+          user_agent: "ឧបករណ៍ប្រើប្រាស់",
+        };
+
+        const formattedLines = [];
+
+        for (const [key, value] of Object.entries(data)) {
+          const translatedKey = translations[key] || key;
+
+          // Handle nested objects recursively
+          if (typeof value === "object" && value !== null) {
+            formattedLines.push(`${translatedKey}:`);
+            formattedLines.push(
+              formatDataForDisplay(value)
+                .split("\n")
+                .map((line) => `  ${line}`)
+                .join("\n"),
+            );
+          } else {
+            // Special formatting for specific values
+            let formattedValue = value;
+
+            if (key === "is_active" || key === "value") {
+              formattedValue = value ? "បាទ/ចាស៎" : "ទេ";
+            } else if (
+              key === "timestamp" ||
+              key.includes("_at") ||
+              key.includes("date")
+            ) {
+              // Try to format date
+              try {
+                const date = new Date(value);
+                if (!isNaN(date.getTime())) {
+                  formattedValue = date.toLocaleDateString("km-KH", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false,
+                  });
+                }
+              } catch (e) {
+                // Keep original value if can't parse as date
+              }
+            } else if (value === null || value === undefined) {
+              formattedValue = "ទទេ";
+            }
+
+            formattedLines.push(`${translatedKey}: ${formattedValue}`);
+          }
+        }
+
+        return formattedLines.join("\n");
+      }
+
+      // For any other type, convert to string
+      return String(data);
+    }
+
+    function formatDataForDisplay(data) {
+      if (!data || Object.keys(data).length === 0) {
+        return "មិនមានទិន្នន័យ";
+      }
+
+      // If data is already a string (might be JSON string), try to parse it
+      if (typeof data === "string") {
+        try {
+          // Try to parse as JSON first
+          const parsed = JSON.parse(data);
+          return formatDataForDisplay(parsed);
+        } catch (e) {
+          // If not JSON, return as is
+          return data;
+        }
+      }
+
+      // If data is an array, format each item
+      if (Array.isArray(data)) {
+        return data.map((item) => formatDataForDisplay(item)).join("\n");
+      }
+
+      // If data is a plain object, format key-value pairs
+      if (typeof data === "object" && data !== null) {
+        const translations = {
+          id: "លេខសម្គាល់",
+          timestamp: "ពេលវេលា",
+          observations: "ការសង្កេត",
+          expanded_obs: "ការពង្រីកការសង្កេត",
+          results: "លទ្ធផល",
+          user_id: "លេខសម្គាល់អ្នកប្រើ",
+          username: "ឈ្មោះអ្នកប្រើប្រាស់",
+          email: "អ៊ីមែល",
+          role: "តួនាទី",
+          is_active: "ស្ថានភាព",
+          created_by: "បង្កើតដោយ",
+          table_name: "តារាង",
+          action: "សកម្មភាព",
+          record_id: "លេខសម្គាល់កំណត់ត្រា",
+          old_value: "តម្លៃចាស់",
+          new_value: "តម្លៃថ្មី",
+          ip_address: "អាសយដ្ឋាន IP",
+          user_agent: "ឧបករណ៍ប្រើប្រាស់",
+        };
+
+        const formattedLines = [];
+
+        for (const [key, value] of Object.entries(data)) {
+          const translatedKey = translations[key] || key;
+
+          // Handle nested objects recursively
+          if (typeof value === "object" && value !== null) {
+            formattedLines.push(`${translatedKey}:`);
+            formattedLines.push(
+              formatDataForDisplay(value)
+                .split("\n")
+                .map((line) => `  ${line}`)
+                .join("\n"),
+            );
+          } else {
+            // Special formatting for specific values
+            let formattedValue = value;
+
+            if (key === "is_active" || key === "value") {
+              formattedValue = value ? "បាទ/ចាស៎" : "ទេ";
+            } else if (
+              key === "timestamp" ||
+              key.includes("_at") ||
+              key.includes("date")
+            ) {
+              // Try to format date
+              try {
+                const date = new Date(value);
+                if (!isNaN(date.getTime())) {
+                  formattedValue = date.toLocaleDateString("km-KH", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false,
+                  });
+                }
+              } catch (e) {
+                // Keep original value if can't parse as date
+              }
+            } else if (value === null || value === undefined) {
+              formattedValue = "ទទេ";
+            }
+
+            formattedLines.push(`${translatedKey}: ${formattedValue}`);
+          }
+        }
+
+        return formattedLines.join("\n");
+      }
+
+      // For any other type, convert to string
+      return String(data);
+    }
+
+    function parseAuditValue(valueStr) {
+      if (
+        !valueStr ||
+        valueStr === "{}" ||
+        valueStr === "null" ||
+        valueStr === "" ||
+        valueStr.trim() === ""
+      ) {
+        return null;
+      }
+
+      // Check if it's already a JavaScript object (from stringified JSON in template)
+      if (typeof valueStr === "object") {
+        return valueStr;
+      }
+
+      // Remove any unwanted characters
+      let cleanStr = valueStr;
+
+      // If it's already a JSON string, parse it
+      try {
+        // Try direct JSON parse first
+        const parsed = JSON.parse(cleanStr);
+        return parsed;
+      } catch (e1) {
+        // Try to fix common JSON issues
+        try {
+          // Remove extra escaping
+          cleanStr = cleanStr.replace(/\\\\/g, "\\");
+          cleanStr = cleanStr.replace(/\\"/g, '"');
+
+          // Remove surrounding quotes if present
+          if (cleanStr.startsWith('"') && cleanStr.endsWith('"')) {
+            cleanStr = cleanStr.slice(1, -1);
+          }
+
+          // Try parsing again
+          const parsed = JSON.parse(cleanStr);
+          return parsed;
+        } catch (e2) {
+          // If it's a string that looks like a Python dict, try to handle it
+          if (cleanStr.includes("'") && cleanStr.includes(":")) {
+            try {
+              // Replace single quotes with double quotes
+              const fixed = cleanStr.replace(/'/g, '"');
+              // Add quotes to property names
+              const quoted = fixed.replace(/([{,]\s*)(\w+)(\s*:)/g, '$1"$2"$3');
+              const parsed = JSON.parse(quoted);
+              return parsed;
+            } catch (e3) {
+              // If all else fails, return as string
+              return { raw: cleanStr };
+            }
+          }
+
+          // If all else fails, return as string
+          return { raw: cleanStr };
+        }
+      }
+    }
+
+    let currentLogToDelete = null;
+    let currentDeleteButton = null;
+
+    function confirmDeleteLog(button) {
+      const logId = button.getAttribute("data-log-id");
+      const username = button.getAttribute("data-log-username");
+
+      currentLogToDelete = logId;
+      currentDeleteButton = button;
+
+      document.getElementById("deleteLogMessage").textContent =
+        `តើអ្នកពិតជាចង់លុបកំណត់ហេតុរបស់ "${username || "មិនស្គាល់"}" មែនទេ?`;
+
+      const modal = new bootstrap.Modal(
+        document.getElementById("confirmDeleteLogModal"),
+      );
+      modal.show();
+    }
+
+    // Confirm delete log
+    document
+      .getElementById("confirmDeleteLogBtn")
+      .addEventListener("click", function () {
+        if (currentLogToDelete && currentDeleteButton) {
+          deleteLog(currentLogToDelete, currentDeleteButton);
+          const modal = bootstrap.Modal.getInstance(
+            document.getElementById("confirmDeleteLogModal"),
+          );
+          modal.hide();
+        }
+      });
+
+    function deleteLog(logId, button) {
+      // Show loading state
+      const originalHTML = button.innerHTML;
+      button.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2"></span>កំពុងលុប...';
+      button.disabled = true;
+
+      // Send POST request
+      fetch(`/admin/audit/delete/${logId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": getCSRFToken(),
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (data.success) {
+            // Remove the log entry from DOM
+            const logEntry = button.closest(".audit-log-row");
+            if (logEntry) {
+              logEntry.style.opacity = "0.5";
+              setTimeout(() => {
+                logEntry.remove();
+                showNotification("កំណត់ហេតុត្រូវបានលុបដោយជោគជ័យ", "success");
+                updateAuditStats();
+                updateSelectedCount();
+              }, 300);
+            }
+          } else {
+            showNotification(
+              "មិនអាចលុបកំណត់ហេតុបាន: " + (data.error || ""),
+              "error",
+            );
+            button.innerHTML = originalHTML;
+            button.disabled = false;
+          }
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+          showNotification("មានបញ្ហាក្នុងការលុបកំណត់ហេតុ", "error");
+          button.innerHTML = originalHTML;
+          button.disabled = false;
+        });
+    }
+
+    // Clear all logs
+    document
+      .getElementById("confirmClearAllBtn")
+      .addEventListener("click", function () {
+        fetch("/admin/audit/clear-all", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCSRFToken(),
+          },
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success) {
+              // Remove all log entries
+              document.querySelectorAll(".audit-log-row").forEach((row) => {
+                row.remove();
+              });
+
+              // Show empty state
+              const tbody = document.querySelector("#auditLogsTable tbody");
+              tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            <div class="text-center py-5">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon bg-light rounded-circle p-4 d-inline-block mb-4">
+                                        <i class="bi bi-journal-x display-4 text-muted"></i>
+                                    </div>
+                                    <h4 class="fw-bold text-muted mb-3">មិនមានកំណត់ហេតុ</h4>
+                                    <p class="text-muted mb-4">កំណត់ហេតុទាំងអស់ត្រូវបានសម្អាត</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+              // Hide footer
+              const cardFooter = document.querySelector(".card-footer");
+              if (cardFooter) {
+                cardFooter.style.display = "none";
+              }
+
+              showNotification(
+                "កំណត់ហេតុទាំងអស់ត្រូវបានលុបដោយជោគជ័យ",
+                "success",
+              );
+              updateAuditStats();
+
+              const modal = bootstrap.Modal.getInstance(
+                document.getElementById("confirmClearLogs"),
+              );
+              modal.hide();
+            } else {
+              showNotification(
+                "មិនអាចសម្អាតកំណត់ហេតុបាន: " + (data.error || ""),
+                "error",
+              );
+            }
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            showNotification("មានបញ្ហាក្នុងការសម្អាតកំណត់ហេតុ", "error");
+          });
+      });
+
+    // Export function
+    function exportLog(logId) {
+      window.open(`/admin/audit/export/${logId}`, "_blank");
+    }
+
+    // Filter functionality for audit logs
+    const auditSearch = document.getElementById("auditSearch");
+    const auditActionFilter = document.getElementById("auditActionFilter");
+    const auditTableFilter = document.getElementById("auditTableFilter");
+    const clearSearchBtn = document.getElementById("clearSearch");
+
+    if (auditSearch) {
+      auditSearch.addEventListener("input", filterAuditLogs);
+    }
+
+    if (auditActionFilter) {
+      auditActionFilter.addEventListener("change", filterAuditLogs);
+    }
+
+    if (auditTableFilter) {
+      auditTableFilter.addEventListener("change", filterAuditLogs);
+    }
+
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener("click", function () {
+        auditSearch.value = "";
+        filterAuditLogs();
+      });
+    }
+
+    function filterAuditLogs() {
+      const searchTerm = auditSearch.value.toLowerCase();
+      const actionFilter = auditActionFilter.value;
+      const tableFilter = auditTableFilter.value;
+
+      const rows = document.querySelectorAll(".audit-log-row");
+      let visibleCount = 0;
+      let createCount = 0,
+        updateCount = 0,
+        deleteCount = 0;
+
+      rows.forEach((row) => {
+        const action = row.getAttribute("data-action");
+        const table = row.getAttribute("data-table");
+        const searchData = row.getAttribute("data-search").toLowerCase();
+
+        let shouldShow = true;
+
+        // Apply filters
+        if (actionFilter !== "all" && action !== actionFilter) {
+          shouldShow = false;
+        }
+
+        if (tableFilter !== "all" && table !== tableFilter) {
+          shouldShow = false;
+        }
+
+        if (searchTerm && !searchData.includes(searchTerm)) {
+          shouldShow = false;
+        }
+
+        if (shouldShow) {
+          row.style.display = "table-row";
+          visibleCount++;
+
+          // Count actions
+          if (action === "CREATE") createCount++;
+          else if (action === "UPDATE") updateCount++;
+          else if (action === "DELETE") deleteCount++;
+        } else {
+          row.style.display = "none";
+        }
+      });
+
+      // Update counts
+      document.getElementById("showingCount").textContent = visibleCount;
+      document.getElementById("createCount").textContent = createCount;
+      document.getElementById("updateCount").textContent = updateCount;
+      document.getElementById("deleteCount").textContent = deleteCount;
+    }
+
+    // Event listener for individual checkboxes
+    document.addEventListener("change", function (e) {
+      if (e.target.classList.contains("log-checkbox")) {
+        updateSelectedCount();
+      }
+    });
+
+    // Initialize selected count
+    updateSelectedCount();
+
+    // Helper functions
+    function getCSRFToken() {
+      return (
+        document
+          .querySelector('meta[name="csrf-token"]')
+          ?.getAttribute("content") || ""
+      );
+    }
+
+    function showNotification(message, type = "success") {
+      const alertClass = type === "error" ? "alert-danger" : "alert-success";
+      const icon =
+        type === "error" ? "bi-x-circle-fill" : "bi-check-circle-fill";
+
+      const notification = document.createElement("div");
+      notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+      notification.style.cssText = `
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        `;
+      notification.innerHTML = `
+            <i class="bi ${icon} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        notification.remove();
+      }, 5000);
+    }
+
+    // Initialize tooltips
+    const tooltipTriggerList = [].slice.call(
+      document.querySelectorAll("[title]"),
+    );
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+</script>
+{% endblock %}

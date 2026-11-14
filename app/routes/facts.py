@@ -21,7 +21,7 @@ def _form_fact(fid):
 
 
 @bp.get("/facts")
-@login_required
+@admin_required
 def facts_list():
     return render_template("facts/list.html", facts=facts_repo.get_all())
 
@@ -93,7 +93,7 @@ def facts_delete(fid):
 
 
 @bp.route("/facts/toggle/<fid>", methods=["POST"])
-@login_required
+@admin_required
 def facts_toggle(fid):
     try:
         fact = facts_repo.get(fid)

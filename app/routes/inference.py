@@ -14,7 +14,7 @@ SESSION_KEYS = ("obs_conf", "results", "expanded_obs")
 @bp.route("/infer", methods=["GET", "POST"])
 @login_required
 def infer():
-    active_facts = [f for f in facts_repo.get_all() if f.get("value", False)]
+    active_facts = facts_repo.get_all()
 
     if request.method == "POST":
         try:
@@ -45,6 +45,8 @@ def infer():
                 )
                 flash("បានបញ្ចប់ការវិនិច្ឆ័យ និងបានរក្សាទុកក្នុងប្រវត្តិ", "success")
             except Exception:
+                import traceback
+                traceback.print_exc()
                 flash("បានបញ្ចប់ការវិនិច្ឆ័យ ប៉ុន្តែមិនអាចរក្សាទុកក្នុងប្រវត្តិ", "warning")
 
             return render_template(

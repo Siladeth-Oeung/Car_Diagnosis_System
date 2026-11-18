@@ -426,6 +426,16 @@
         font-size: 13px;
         font-weight: 500;
       }
+      .feat > div:last-child {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .feat > div:last-child a {
+        margin-top: auto;
+        padding-top: 12px;
+      }
 
       /* why ford */
       .why {
@@ -926,11 +936,11 @@
               <div>
                 <label for="veh">Your Vehicle</label>
                 <select id="veh" name="vehicle">
-                  <option value="rapter-3.png">Ranger Rapter 3.0L</option>
-                  <option value="ford-150.png">F-150 Rapter</option>
-                  <option value="ranger-sport-3.png">Ranger Sport 3.0L</option>
-                  <option value="wildtrak-26.png">Ranger Wildtrak</option>
-                  <option value="rapter-2.png">Ranger Raptor 2.0L</option>
+                  <option value="ranger-2-black.png">Ranger Raptor 2.0L</option>
+                  <option value="ranger-2-cement.png">Ranger Raptor 2.0L</option>
+                  <option value="ranger-2-gray.png">Ranger Raptor 2.0L</option>
+                  <option value="ranger-2-aluminium.png">Ranger Raptor 2.0L</option>
+                  <option value="ranger-2.png">Ranger Raptor 2.0L</option>
                   <option value="ranger-sport-26.png">Ranger Sport 2.0L</option>
                 </select>
               </div>
@@ -976,7 +986,7 @@
             <div>
               <h4>Maintenance Guide</h4>
               <p>Receive personalized maintenance recommendations.</p>
-              <a class="btn" href="#locator">Find Nearest &rarr;</a>
+              <a href="#">Learn More &rarr;</a>
             </div>
           </div>
           <div class="feat">
@@ -994,7 +1004,7 @@
             <div>
               <h4>Find Service Centers</h4>
               <p>Locate authorized Ford service centers near you.</p>
-              <a href="#">Learn More &rarr;</a>
+              <a href="#locator">Find Nearest &rarr;</a>
             </div>
           </div>
         </div>
@@ -1095,43 +1105,43 @@
           <div class="model">
             <div>
               <img
-                src="{{ url_for('static', filename='images/rapter-3.png') }}"
+                src="{{ url_for('static', filename='images/ranger-2-black.png') }}"
                 alt=""
               />
             </div>
-            Ranger Rapter 3.0L
+            Ranger Raptor 2.0L
           </div>
           <div class="model">
             <div>
               <img
-                src="{{ url_for('static', filename='images/ford-150.png') }}"
+                src="{{ url_for('static', filename='images/ranger-2-cement.png') }}"
                 alt=""
               />
             </div>
-            F-150 Rapter
+            Ranger Raptor 2.0L
           </div>
           <div class="model">
             <div>
               <img
-                src="{{ url_for('static', filename='images/ranger-sport-3.png') }}"
+                src="{{ url_for('static', filename='images/ranger-2-gray.png') }}"
                 alt=""
               />
             </div>
-            Ranger Sport 3.0L
+            Ranger Raptor 2.0L
           </div>
           <div class="model">
             <div>
               <img
-                src="{{ url_for('static', filename='images/wildtrak-26.png') }}"
+                src="{{ url_for('static', filename='images/ranger-2-aluminium.png') }}"
                 alt=""
               />
             </div>
-            Ranger Wildtrak
+            Ranger Raptor 2.0L
           </div>
           <div class="model">
             <div>
               <img
-                src="{{ url_for('static', filename='images/rapter-2.png') }}"
+                src="{{ url_for('static', filename='images/ranger-2.png') }}"
                 alt=""
               />
             </div>
@@ -1163,20 +1173,19 @@
             <div><b>Sok Dara</b><small>Ford Customer</small></div>
           </div>
         </div>
-        <div class="panel">
-    <h3>&#128205; Nearest Ford Service Center</h3>
-    <button class="btn" id="findBtn" type="button">Use my location</button>
-    <div id="nearest" style="margin-top: 14px"></div>
-    <small class="note">
-      Distances are straight-line estimates. Call before visiting to confirm
-      service availability and opening hours.
-    </small>
-  </div>
+        <div class="panel" id="locator">
+          <h3>&#128205; Nearest Ford Service Center</h3>
+          <button class="btn" id="findBtn" type="button">
+            Use my location
+          </button>
+          <div id="nearest" style="margin-top: 14px"></div>
+          <small class="note">
+            Distances are straight-line estimates. Call before visiting to
+            confirm service availability and opening hours.
+          </small>
+        </div>
       </div>
     </section>
-    <section class="wrap" id="locator" style="padding: 10px 20px 34px">
-  
-</section>
 
     <footer>
       <div class="wrap">
@@ -1247,7 +1256,7 @@
             box = document.getElementById("result");
           var body = {
             vehicle: f.vehicle.options[f.vehicle.selectedIndex].text,
-            year: f.year.value,
+           
             symptoms: f.symptoms.value.trim(),
           };
           box.hidden = false;
@@ -1367,56 +1376,96 @@
         });
       })();
     </script>
-    <script>
-  (function () {
-    // lat/lng are APPROXIMATE. Verify each one in Google Maps (right-click the
-    // exact spot > click the coordinates) and replace before publishing.
-    var centers = [
-      { name: "Ford Showroom - Monivong Blvd", addr: "444, Preah Monivong Blvd (93), Phnom Penh", lat: 11.553, lng: 104.919 },
-      { name: "Ford Showroom - Tuek Thla", addr: "275 Russian Federation Blvd (110), Phnom Penh", lat: 11.538, lng: 104.874 },
-      { name: "Ford Showroom - Chroy Changvar", addr: "418, National Road 6, Prek Leap, Chroy Changvar, Phnom Penh", lat: 11.596, lng: 104.93 },
-      { name: "Ford Showroom - Boeng Baitong", addr: "Oknha Mong Reththy St (1928), Phnom Penh", lat: 11.585, lng: 104.89 },
-      { name: "Ford Showroom - Hanoi Blvd (1019)", addr: "Phnom Penh Hanoi Friendship Blvd (1019), Phnom Penh", lat: 11.6, lng: 104.86 },
-      { name: "Ford Siem Reap", addr: "Siem Reap", lat: 13.3671, lng: 103.8448 },
-      { name: "Ford Battambang", addr: "Battambang", lat: 13.0957, lng: 103.2022 },
-      { name: "Ford Kampong Cham", addr: "Kampong Cham", lat: 11.9934, lng: 105.4635 }
-    ];
+       <script>
+      (function () {
+        // lat/lng are APPROXIMATE. Verify each one in Google Maps (right-click the
+        // exact spot, then click the coordinates) and replace before publishing.
+        var centers = [
+          { name: "Ford Showroom - Monivong Blvd", addr: "444, Preah Monivong Blvd (93), Phnom Penh", lat: 11.553, lng: 104.919 },
+          { name: "Ford Showroom - Tuek Thla", addr: "275 Russian Federation Blvd (110), Phnom Penh", lat: 11.538, lng: 104.874 },
+          { name: "Ford Showroom - Chroy Changvar", addr: "418, National Road 6, Prek Leap, Chroy Changvar, Phnom Penh", lat: 11.596, lng: 104.93 },
+          { name: "Ford Showroom - Boeng Baitong", addr: "Oknha Mong Reththy St (1928), Phnom Penh", lat: 11.585, lng: 104.89 },
+          { name: "Ford Showroom - Hanoi Blvd (1019)", addr: "Phnom Penh Hanoi Friendship Blvd (1019), Phnom Penh", lat: 11.6, lng: 104.86 },
+          { name: "Ford Siem Reap", addr: "Siem Reap", lat: 13.3671, lng: 103.8448 },
+          { name: "Ford Battambang", addr: "Battambang", lat: 13.0957, lng: 103.2022 },
+          { name: "Ford Kampong Cham", addr: "Kampong Cham", lat: 11.9934, lng: 105.4635 },
+        ];
 
-    function km(a, b, c, d) {
-      var r = Math.PI / 180, R = 6371;
-      var x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
-      var h = x * x + Math.cos(a * r) * Math.cos(c * r) * y * y;
-      return 2 * R * Math.asin(Math.sqrt(h));
-    }
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-      });
-    }
+        function km(a, b, c, d) {
+          var r = Math.PI / 180, R = 6371;
+          var x = Math.sin(((c - a) * r) / 2), y = Math.sin(((d - b) * r) / 2);
+          var h = x * x + Math.cos(a * r) * Math.cos(c * r) * y * y;
+          return 2 * R * Math.asin(Math.sqrt(h));
+        }
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
 
-    var out = document.getElementById("nearest");
-    document.getElementById("findBtn").addEventListener("click", function () {
-      if (!navigator.geolocation) { out.textContent = "Location is not supported by this browser."; return; }
-      out.textContent = "Finding your location...";
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        var la = pos.coords.latitude, ln = pos.coords.longitude;
-        var list = centers.map(function (c) {
-          return Object.assign({ d: km(la, ln, c.lat, c.lng) }, c);
-        }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+        var out = document.getElementById("nearest");
+        document.getElementById("findBtn").addEventListener("click", function () {
+          if (!navigator.geolocation) {
+            out.textContent = "Location is not supported by this browser.";
+            return;
+          }
+          out.textContent = "Finding your location...";
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              var la = pos.coords.latitude, ln = pos.coords.longitude;
+              var top = centers
+                .map(function (c) { return Object.assign({ d: km(la, ln, c.lat, c.lng) }, c); })
+                .sort(function (a, b) { return a.d - b.d; })
+                .slice(0, 3);
 
-        out.innerHTML = list.map(function (c, i) {
-          var link = "https://www.google.com/maps/dir/?api=1&destination=" +
-            encodeURIComponent(c.name + " " + c.addr);
-          return '<div class="bar"><div class="row"><b>' + (i === 0 ? "Nearest: " : "") +
-            esc(c.name) + "</b><span>" + c.d.toFixed(1) + " km</span></div><small>" +
-            esc(c.addr) + '</small><a class="btn ghost" style="margin-top:6px" target="_blank" rel="noopener" href="' +
-            link + '">Get directions</a></div>';
-        }).join("");
-      }, function () {
-        out.innerHTML = 'Location was blocked. <a href="https://www.google.com/maps/search/Ford+service+center+Cambodia" target="_blank" rel="noopener">Search on Google Maps</a>.';
-      }, { timeout: 10000 });
-    });
-  })();
-</script>
+              out.textContent = "Calculating driving distance...";
+              Promise.all(
+                top.map(function (c) {
+                  var url =
+                    "https://router.project-osrm.org/route/v1/driving/" +
+                    ln + "," + la + ";" + c.lng + "," + c.lat + "?overview=false";
+                  return fetch(url)
+                    .then(function (r) { return r.json(); })
+                    .then(function (j) {
+                      var rt = j.routes && j.routes[0];
+                      c.road = rt ? rt.distance / 1000 : null;
+                      c.mins = rt ? Math.round(rt.duration / 60) : null;
+                      return c;
+                    })
+                    .catch(function () { c.road = null; return c; });
+                }),
+              ).then(function (list) {
+                list.sort(function (a, b) {
+                  return (a.road == null ? a.d : a.road) - (b.road == null ? b.d : b.road);
+                });
+                out.innerHTML = list
+                  .map(function (c, i) {
+                    var link =
+                      "https://www.google.com/maps/dir/?api=1&destination=" +
+                      encodeURIComponent(c.name + " " + c.addr);
+                    var dist =
+                      c.road != null
+                        ? c.road.toFixed(1) + " km by road" + (c.mins ? " (~" + c.mins + " min)" : "")
+                        : c.d.toFixed(1) + " km straight line";
+                    return (
+                      '<div class="bar"><div class="row"><b>' +
+                      (i === 0 ? "Nearest: " : "") + esc(c.name) +
+                      "</b><span>" + dist + "</span></div><small>" + esc(c.addr) +
+                      '</small><a class="btn ghost" style="margin-top:6px" target="_blank" rel="noopener" href="' +
+                      link + '">Get directions</a></div>'
+                    );
+                  })
+                  .join("");
+              });
+            },
+            function () {
+              out.innerHTML =
+                'Location was blocked. <a href="https://www.google.com/maps/search/Ford+service+center+Cambodia" target="_blank" rel="noopener">Search on Google Maps</a>.';
+            },
+            { timeout: 10000 },
+          );
+        });
+      })();
+    </script>
   </body>
 </html>

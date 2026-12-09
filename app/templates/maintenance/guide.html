@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 no-print">
+  <h2 class="h4 mb-0"><i class="bi bi-tools me-2"></i>Maintenance Guide</h2>
+  <div class="d-flex gap-2">
+    <a class="btn btn-success" href="{{ url_for('maintenance.export_xlsx') }}">
+      <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
+    </a>
+    <button class="btn btn-danger" type="button" onclick="window.print()">
+      <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
+    </button>
+  </div>
+</div>
+
+<div class="alert alert-warning no-print">
+  This schedule is based on a Ford Philippines listing. Confirm intervals and prices with RMA Cambodia.
+</div>
+
+<div class="card">
+  <div class="card-header text-center fw-bold">{{ s.title }}</div>
+  <div class="table-responsive">
+    <table class="table table-bordered text-center align-middle mb-0 guide-table">
+      <thead>
+        <tr class="table-secondary">
+          <th class="text-start">Kilometer</th><th></th>
+          {% for km in s.km %}<th>{{ '{:,}'.format(km) }}</th>{% endfor %}
+        </tr>
+        <tr class="table-secondary">
+          <th class="text-start">Months</th><th></th>
+          {% for m in s.months %}<th>{{ m }}</th>{% endfor %}
+        </tr>
+        <tr>
+          <th class="text-start">Description</th><th>Capacity</th>
+          <th colspan="{{ s.km|length }}">Parts to be replaced</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in s['items'] %}
+        <tr>
+          <td class="text-start">{{ item.name }}</td>
+          <td>{{ item.capacity }}</td>
+          {% for km in s.km %}<td>{{ '✓' if km in item['at'] else '' }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+        <tr><td colspan="{{ 2 + s.km|length }}" class="text-start">{{ s.atf_note }}</td></tr>
+        <tr class="price-row">
+          <td colspan="2" class="text-start">{{ s.prices.label }}</td>
+          {% for v in s.prices['values'] %}<td>{{ '{:,}'.format(v) }}</td>{% endfor %}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-body small text-muted">
+    {% for n in s.notes %}<div>- {{ n }}</div>{% endfor %}
+  </div>
+</div>
+
+<style>
+  .guide-table th, .guide-table td { padding: .5rem .4rem; font-size: .85rem; }
+  .price-row td { background: var(--navy2); color: #fff; font-weight: 600; }
+   @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    .topbar, .nav-home, .site-footer, .no-print, .modal { display: none !important; }
+    body { background: #fff; display: block; min-height: 0; }
+    main.main-content { max-width: none !important; width: 100% !important; padding: 0 !important; }
+    .table-responsive { overflow: visible !important; }
+    .card { box-shadow: none; border: 0; }
+    .guide-table { width: 100%; table-layout: fixed; }
+    .guide-table th, .guide-table td { font-size: 9px; padding: 3px 2px; word-wrap: break-word; }
+    .guide-table th:first-child, .guide-table td:first-child { width: 22%; }
+    .guide-table th:nth-child(2), .guide-table td:nth-child(2) { width: 9%; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+{% endblock %}

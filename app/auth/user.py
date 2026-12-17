@@ -1,4 +1,4 @@
-"""The object templates see as `current_user` (same API the old Flask-Login User had)."""
+
 
 
 class CurrentUser:

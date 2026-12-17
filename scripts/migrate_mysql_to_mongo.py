@@ -1,13 +1,4 @@
-"""Copy the live MySQL database into MongoDB (safe to re-run).
 
-    pip install -r requirements-migrate.txt
-    python -m scripts.migrate_mysql_to_mongo --dry-run
-    python -m scripts.migrate_mysql_to_mongo
-
-Reads MYSQL_* and MONGO_* from .env. Passwords are NOT copied: people sign in with Clerk.
-Each old user becomes a "pending" record that links to their Clerk account on first
-sign-in when the *verified* Clerk email matches, keeping their role.
-"""
 import argparse
 import json
 import os

@@ -33,7 +33,7 @@
       <!-- Rule Form Card -->
       <div class="card border-0 shadow-lg">
         <div class="card-body p-4">
-          <form method="post" id="ruleForm">
+          <form method="post" id="ruleForm" data-mode="{{ mode }}">
             <div class="row g-4">
               <!-- Rule ID -->
               <div class="col-md-6">
@@ -71,7 +71,7 @@
                     min="0"
                     max="100"
                     step="1"
-                    value="{{ (rule.certainty * 100)|int if rule and rule.certainty is defined else '80' }}"
+                    value="{{ (rule.certainty * 100)|round|int if rule and rule.certainty is defined else '80' }}"
                   />
                   <span class="input-group-text">%</span>
                 </div>
@@ -84,7 +84,7 @@
                     <div
                       class="progress-bar bg-warning"
                       id="certaintyProgress"
-                      style="width: {{ (rule.certainty * 100)|int if rule and rule.certainty is defined else '80' }}%"
+                      style="width: {{ (rule.certainty * 100)|round|int if rule and rule.certainty is defined else '80' }}%"
                     ></div>
                   </div>
                 </div>
@@ -444,6 +444,7 @@
     }
 
     function saveCurrentState() {
+      if (form.dataset.mode !== "new") return;
       const draft = {
         id: fields.id.value.trim(),
         certainty: fields.certainty.value,
@@ -468,8 +469,8 @@
       clearDraft();
     });
 
-    const draft = getDraft();
-    if (draft) applyDraft(draft);
+        const draft = getDraft();
+    if (draft && form.dataset.mode === "new" && !fields.id.value) applyDraft(draft);
     updatePreview();
   })();
 </script>
@@ -890,7 +891,7 @@
     });
 
     // Auto-generate ID for new rules
-    if (idInput && !idInput.readonly && !idInput.value && mode == "new") {
+        if (idInput && form.dataset.mode === "new" && !idInput.value) {
       // Listen for conclusion input to generate ID
       conclusionInput.addEventListener("blur", function () {
         if (!idInput.value && conclusionInput.value) {

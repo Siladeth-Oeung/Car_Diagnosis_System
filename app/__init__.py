@@ -1,4 +1,4 @@
-"""Application factory."""
+
 import base64
 import logging
 

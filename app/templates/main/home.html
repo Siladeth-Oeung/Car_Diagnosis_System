@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="km">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Machine Learning Car Diagnosis System | Ford Cambodia</title>
+    <title>ប្រព័ន្ធវិនិច្ឆ័យរថយន្តដោយ Expert System | Ford Cambodia</title>
     <link
       rel="icon"
       href="{{ url_for('static', filename='images/ford-logo.png') }}"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -30,7 +30,7 @@
         padding: 0;
       }
       body {
-        font-family: Poppins, "Segoe UI", Arial, sans-serif;
+        font-family: Poppins, 'Noto Sans Khmer', "Segoe UI", Arial, sans-serif;
         color: var(--ink);
         background: #f6f9ff;
         line-height: 1.5;
@@ -55,7 +55,7 @@
         border-radius: 8px;
         padding: 11px 20px;
         font:
-          600 14px Poppins,
+          600 14px Poppins, 'Noto Sans Khmer',
           sans-serif;
         cursor: pointer;
         background: var(--blue);
@@ -300,7 +300,7 @@
         border: 1px solid var(--line);
         border-radius: 8px;
         font:
-          14px Poppins,
+          14px Poppins, 'Noto Sans Khmer',
           sans-serif;
         background: #fff;
         color: var(--ink);
@@ -522,7 +522,7 @@
         border-radius: 50%;
         background: var(--blue);
         color: #fff;
-        font: 600 12px Poppins;
+        font: 600 12px Poppins, 'Noto Sans Khmer';
         margin-bottom: 6px;
       }
       .support {
@@ -835,36 +835,36 @@
         <button
           class="menu-toggle"
           type="button"
-          aria-label="Menu"
+          aria-label="ម៉ឺនុយ"
           onclick="document.querySelector('.links').classList.toggle('open')"
         >
           &#9776;
         </button>
         <div class="links">
-          <a class="active" href="{{ url_for('main.home') }}">&#8962; Home</a>
+          <a class="active" href="{{ url_for('main.home') }}">&#8962; ទំព័រដើម</a>
           <div class="dropdown">
-            <a href="{{ url_for('inference.infer') }}">Diagnosis &#9662;</a>
+            <a href="{{ url_for('inference.infer') }}">វិនិច្ឆ័យ &#9662;</a>
             <div class="dropdown-menu">
-              <a href="#diagnosis">Quick diagnosis</a>
-              <a href="{{ url_for('inference.infer') }}">Full diagnosis</a>
-              <a href="{{ url_for('history.history_list') }}">History</a>
+              <a href="#diagnosis">វិនិច្ឆ័យរហ័ស</a>
+              <a href="{{ url_for('inference.infer') }}">វិនិច្ឆ័យពេញលេញ</a>
+              <a href="{{ url_for('history.history_list') }}">ប្រវត្តិ</a>
             </div>
           </div>
-          <a href="#maintenance">Maintenance</a>
-          <a href="#service">Service Centers</a>
-          <a href="#about">About</a>
+          <a href="#maintenance">ការថែទាំ</a>
+          <a href="#service">មជ្ឈមណ្ឌលសេវាកម្ម</a>
+          <a href="#about">អំពីយើង</a>
         </div>
         <div class="nav-actions">
-          <span aria-label="Search">&#128269;</span>
+          <span aria-label="ស្វែងរក">&#128269;</span>
 
           {% if current_user.is_authenticated %}
           <a class="btn" href="{{ url_for('inference.infer') }}">
-            Start Diagnosis
+            ចាប់ផ្តើមវិនិច្ឆ័យ
           </a>
           {% else %}
-          <a class="btn ghost" href="{{ url_for('auth.sign_in') }}"> Login </a>
+          <a class="btn ghost" href="{{ url_for('auth.sign_in') }}"> ចូលគណនី </a>
 
-          <a class="btn" href="{{ url_for('auth.sign_up') }}"> Sign Up </a>
+          <a class="btn" href="{{ url_for('auth.sign_up') }}"> ចុះឈ្មោះ </a>
           {% endif %}
         </div>
       </div>
@@ -873,29 +873,28 @@
     <header class="hero">
       <div class="wrap">
         <div>
-          <h1>Machine Learning<br />Car Diagnosis System</h1>
-          <h3>Drive Smarter. With <b>Machine Learning</b>.</h3>
+          <h1>ប្រព័ន្ធវិនិច្ឆ័យរថយន្ត<br />ដោយ Expert System</h1>
+          <h3>បើកបរកាន់តែឆ្លាតវៃ ជាមួយ <b>Expert System</b></h3>
           <p>
-            Our model learns from past repair cases to predict the likely cause
-            of your car problem and shows how confident it is.
+            ម៉ូដែលរបស់យើងរៀនពីករណីជួសជុលកន្លងមក ដើម្បីទស្សន៍ទាយមូលហេតុដែលទំនងជាបង្កបញ្ហារថយន្តរបស់អ្នក និងបង្ហាញពីកម្រិតទំនុកចិត្ត។
           </p>
           <div class="cta">
             <a class="btn" href="{{ url_for('inference.infer') }}"
-              >&#128295; Start Diagnosis &rarr;</a
+              >&#128295; ចាប់ផ្តើមវិនិច្ឆ័យ &rarr;</a
             >
-            <a class="btn dark" href="https://youtu.be/ae12MImgP_8?si=GxnW2i0gL_M-E79s">&#9654; Watch Video</a>
+            <a class="btn dark" href="https://youtu.be/ae12MImgP_8?si=GxnW2i0gL_M-E79s">&#9654; ទស្សនាវីដេអូ</a>
           </div>
           <div class="trust">
-            <div><i>&#128737;</i>Trusted by<br />Ford Cambodia</div>
-            <div><i>&#127911;</i>24/7 Support</div>
-            <div><i>&#9881;</i>Keep Your Car<br />Healthier Longer</div>
+            <div><i>&#128737;</i>ទុកចិត្តដោយ<br />Ford Cambodia</div>
+            <div><i>&#127911;</i>ជំនួយ 24/7</div>
+            <div><i>&#9881;</i>រក្សារថយន្តរបស់អ្នក<br />ឱ្យនៅល្អបានយូរ</div>
           </div>
         </div>
         <img
           id="heroCar"
           class="hero-car"
           src="{{ url_for('static', filename='images/rapter-3.png') }}"
-          alt="Blue Ford Ranger pickup"
+          alt="រថយន្តភីកអាប់ Ford Ranger ពណ៌ខៀវ"
         />
       </div>
     </header>
@@ -913,17 +912,16 @@
           <div>
             <div class="head">
               <div>
-                <h2>Quick ML Diagnosis</h2>
+                <h2>វិនិច្ឆ័យរហ័សដោយ Expert System</h2>
                 <small
-                  >Describe your car symptoms and let our model find possible
-                  causes.</small
+                  >ពិពណ៌នាពីរោគសញ្ញារថយន្តរបស់អ្នក ហើយឱ្យម៉ូដែលរបស់យើងស្វែងរកមូលហេតុដែលអាចកើតមាន។</small
                 >
               </div>
-              <span class="badge">&#10024; Machine Learning</span>
+              <span class="badge">&#10024; Expert System</span>
             </div>
             <form id="qform" action="/api/predict" method="post">
               <div>
-                <label for="veh">Your Vehicle</label>
+                <label for="veh">រថយន្តរបស់អ្នក</label>
                 <select id="veh" name="vehicle">
                   <option value="ranger-2-black.png">Ranger Raptor 2.0L</option>
                   <option value="ranger-2-cement.png">Ranger Raptor 2.0L</option>
@@ -933,16 +931,7 @@
                   <option value="ranger-sport-26.png">Ranger Sport 2.0L</option>
                 </select>
               </div>
-              <div>
-                <label for="sym">Symptoms (e.g. engine warning light)</label>
-                <input
-                  id="sym"
-                  name="symptoms"
-                  type="text"
-                  placeholder="Enter symptoms..."
-                />
-              </div>
-              <button class="btn" type="submit">&#128269; Analyze Now</button>
+             <a class="btn" href="{{ url_for('inference.infer') }}">&#128269; វិភាគឥឡូវនេះ</a>
             </form>
           </div>
         </div>
@@ -955,45 +944,45 @@
 
     <section class="features" id="maintenance">
       <div class="wrap">
-        <h2 class="title">Our Key Features</h2>
+        <h2 class="title">មុខងារសំខាន់ៗរបស់យើង</h2>
         <p class="sub">
-          Everything you need for a smarter car care experience.
+          អ្វីៗគ្រប់យ៉ាងដែលអ្នកត្រូវការ ដើម្បីថែទាំរថយន្តឱ្យកាន់តែឆ្លាតវៃ។
         </p>
         <div class="grid4">
           <div class="feat">
             <div class="ic">&#129302;</div>
             <div>
-              <h4>ML Car Diagnosis</h4>
+              <h4>វិនិច្ឆ័យរថយន្តដោយ ES</h4>
               <p>
-                Predict likely faults from your symptoms with a trained model.
+                ទស្សន៍ទាយកំហូចដែលអាចកើតមានពីរោគសញ្ញា ដោយប្រើម៉ូដែលដែលបានបង្វឹករួច។
               </p>
-              <a href="{{ url_for('inference.infer') }}">Learn More &rarr;</a>
+              <a href="{{ url_for('inference.infer') }}">ស្វែងយល់បន្ថែម &rarr;</a>
             </div>
           </div>
           <div class="feat">
             <div class="ic">&#128295;</div>
             <div>
-              <h4>Maintenance Guide</h4>
-              <p>Receive personalized maintenance recommendations.</p>
-              <a href="{{ url_for('maintenance.guide') }}">Learn More &rarr;</a>
+              <h4>មគ្គុទ្ទេសក៍ថែទាំ</h4>
+              <p>ទទួលបានអនុសាសន៍ថែទាំដែលស័ក្តិសមសម្រាប់អ្នក។</p>
+              <a href="{{ url_for('maintenance.guide') }}">ស្វែងយល់បន្ថែម &rarr;</a>
             </div>
           </div>
           <div class="feat">
             <div class="ic">&#128196;</div>
             <div>
-              <h4>Diagnostic Reports</h4>
-              <p>Download detailed reports in PDF format.</p>
+              <h4>របាយការណ៍វិនិច្ឆ័យ</h4>
+              <p>ទាញយករបាយការណ៍លម្អិតជាទម្រង់ PDF។</p>
               <a href="{{ url_for('history.history_list') }}"
-                >Learn More &rarr;</a
+                >ស្វែងយល់បន្ថែម &rarr;</a
               >
             </div>
           </div>
           <div class="feat">
             <div class="ic">&#128205;</div>
             <div>
-              <h4>Find Service Centers</h4>
-              <p>Locate authorized Ford service centers near you.</p>
-              <a href="#locator">Find Nearest &rarr;</a>
+              <h4>ស្វែងរកមជ្ឈមណ្ឌលសេវាកម្ម</h4>
+              <p>ស្វែងរកមជ្ឈមណ្ឌលសេវាកម្ម Ford ផ្លូវការនៅជិតអ្នក។</p>
+              <a href="#locator">ស្វែងរកកន្លែងជិតបំផុត &rarr;</a>
             </div>
           </div>
         </div>
@@ -1002,32 +991,26 @@
 
     <section class="mlsec" id="ml">
       <div class="wrap">
-        <h2 class="title">How the Machine Learning Model Works</h2>
+        <h2 class="title">របៀបដែលម៉ូដែល Expert System ដំណើរការ</h2>
         <p class="sub">
-          It learns patterns from real repair cases instead of following fixed
-          rules only.
+          វារៀនពីលំនាំនៃករណីជួសជុលពិតប្រាកដ ជាជាងធ្វើតាមតែច្បាប់ដែលកំណត់ទុកជាមុន។
         </p>
         <div class="pipe">
           <div>
-            <b>1. Collect cases</b>Symptoms and the confirmed fault from past
-            repairs.
+            <b>1. ប្រមូលករណី</b>រោគសញ្ញា និងកំហូចដែលបានបញ្ជាក់ពីការជួសជុលកន្លងមក។
           </div>
           <div>
-            <b>2. Extract features</b>Your words are turned into numbers
-            (TF-IDF) the model can compare.
+            <b>2. ទាញយកលក្ខណៈពិសេស</b>ពាក្យរបស់អ្នកត្រូវបានបំប្លែងជាលេខ (TF-IDF) ដែលម៉ូដែលអាចប្រៀបធៀបបាន។
           </div>
           <div>
-            <b>3. Train a classifier</b>Logistic Regression learns which words
-            point to which fault.
+            <b>3. បង្វឹកម៉ូដែលចាត់ថ្នាក់</b>Logistic Regression រៀនថាពាក្យណាបង្ហាញពីកំហូចណា។
           </div>
           <div>
-            <b>4. Predict with confidence</b>You get the top causes, each with a
-            probability.
+            <b>4. ទស្សន៍ទាយជាមួយកម្រិតទំនុកចិត្ត</b>អ្នកទទួលបានមូលហេតុចម្បងៗ ព្រមទាំងប្រូបាបនៃមូលហេតុនីមួយៗ។
           </div>
         </div>
         <p class="note" style="text-align: center">
-          Confidence is the model&rsquo;s estimate, not a guarantee. Always
-          confirm with a qualified technician.
+          កម្រិតទំនុកចិត្តគឺជាការប៉ាន់ស្មានរបស់ម៉ូដែល មិនមែនជាការធានាទេ។ សូមបញ្ជាក់ជាមួយជាងជំនាញជានិច្ច។
         </p>
       </div>
     </section>
@@ -1035,60 +1018,56 @@
     <section class="why" id="about">
       <div class="wrap">
         <div>
-          <h2>Why Choose Ford?</h2>
-          <h4>Built for <b>a</b> Better Tomorrow</h4>
+          <h2>ហេតុអ្វីជ្រើសរើស Ford?</h2>
+          <h4>បង្កើតឡើងដើម្បី<b>ថ្ងៃស្អែក</b>ដ៏ប្រសើរ</h4>
           <p>
-            Ford combines innovation, performance, and reliability to keep you
-            moving forward with confidence.
+            Ford រួមបញ្ចូលនូវនវានុវត្តន៍ សមត្ថភាព និងភាពជឿជាក់ ដើម្បីឱ្យអ្នកបន្តដំណើរទៅមុខដោយទំនុកចិត្ត។
           </p>
         </div>
         <ul>
-          <li>Advanced Technology</li>
-          <li>Trusted Quality</li>
-          <li>Wide Service Network</li>
-          <li>Excellent Customer Support</li>
+          <li>បច្ចេកវិទ្យាទំនើប</li>
+          <li>គុណភាពគួរឱ្យទុកចិត្ត</li>
+          <li>បណ្តាញសេវាកម្មទូលំទូលាយ</li>
+          <li>សេវាបម្រើអតិថិជនល្អឥតខ្ចោះ</li>
         </ul>
-        <div class="story">&#9654; Our Story</div>
+        <div class="story">&#9654; រឿងរ៉ាវរបស់យើង</div>
       </div>
     </section>
 
     <section class="how">
       <div class="wrap">
         <div>
-          <h2 class="title" style="text-align: left">How It Works</h2>
+          <h2 class="title" style="text-align: left">របៀបប្រើប្រាស់</h2>
           <p class="sub" style="text-align: left">
-            Get your car diagnosed in just a few simple steps.
+            វិនិច្ឆ័យរថយន្តរបស់អ្នកក្នុងជំហានងាយៗមួយចំនួន។
           </p>
           <div class="steps">
             <div class="step">
-              <em>1</em><span>&#128663;</span>Enter Your Vehicle and Symptoms
+              <em>1</em><span>&#128663;</span>បញ្ចូលរថយន្ត និងរោគសញ្ញា
             </div>
             <div class="step">
-              <em>2</em><span>&#129504;</span>Let Our ML Model Analyze the
-              Problem
+              <em>2</em><span>&#129504;</span>ឱ្យម៉ូដែល ES របស់យើងវិភាគបញ្ហា
             </div>
             <div class="step">
-              <em>3</em><span>&#128203;</span>Get Diagnosis &amp;
-              Recommendations
+              <em>3</em><span>&#128203;</span>ទទួលលទ្ធផល និងអនុសាសន៍
             </div>
             <div class="step">
-              <em>4</em><span>&#128295;</span>Follow the Advice or Book a
-              Service
+              <em>4</em><span>&#128295;</span>អនុវត្តតាមដំបូន្មាន ឬកក់សេវាកម្ម
             </div>
           </div>
         </div>
         <div class="support" id="service">
-          <h3>Professional Service Support</h3>
-          <p>Our expert technicians are ready to help you.</p>
-          <a class="btn" href="#">Book Service &rarr;</a>
+          <h3>ជំនួយសេវាកម្មប្រកបដោយវិជ្ជាជីវៈ</h3>
+          <p>ជាងជំនាញរបស់យើងត្រៀមខ្លួនជួយអ្នក។</p>
+          <a class="btn" href="#">កក់សេវាកម្ម &rarr;</a>
         </div>
       </div>
     </section>
 
     <section class="models">
       <div class="wrap">
-        <h3>Popular Ford Models</h3>
-        <small>Explore our latest vehicles.</small>
+        <h3>ម៉ូដែល Ford ពេញនិយម</h3>
+        <small>ស្វែងយល់ពីរថយន្តថ្មីៗរបស់យើង។</small>
         <!-- Replace each remaining emoji with a model photo -->
         <div class="mgrid">
           <div class="model">
@@ -1152,25 +1131,23 @@
     <section class="two">
       <div class="wrap">
         <div class="panel">
-          <h3>&#128172; What Our Customers Say</h3>
+          <h3>&#128172; មតិរបស់អតិថិជនយើង</h3>
           <p class="quote">
-            &ldquo;The diagnosis tool is amazing! It helps me understand the
-            problem before going to the service center.&rdquo;
+            &ldquo;ឧបករណ៍វិនិច្ឆ័យនេះអស្ចារ្យណាស់! វាជួយខ្ញុំឱ្យយល់ពីបញ្ហា មុនពេលទៅមជ្ឈមណ្ឌលសេវាកម្ម។&rdquo;
           </p>
           <div class="person">
             <i>&#128100;</i>
-            <div><b>Sok Dara</b><small>Ford Customer</small></div>
+            <div><b>Sok Dara</b><small>អតិថិជន Ford</small></div>
           </div>
         </div>
         <div class="panel" id="locator">
-          <h3>&#128205; Nearest Ford Service Center</h3>
+          <h3>&#128205; មជ្ឈមណ្ឌលសេវាកម្ម Ford ជិតបំផុត</h3>
           <button class="btn" id="findBtn" type="button">
-            Use my location
+            ប្រើទីតាំងរបស់ខ្ញុំ
           </button>
           <div id="nearest" style="margin-top: 14px"></div>
           <small class="note">
-            Distances are straight-line estimates. Call before visiting to
-            confirm service availability and opening hours.
+            ចម្ងាយគឺជាការប៉ាន់ស្មានប៉ុណ្ណោះ។ សូមទូរស័ព្ទមុនពេលទៅ ដើម្បីបញ្ជាក់ពីសេវាកម្ម និងម៉ោងបើក។
           </small>
         </div>
       </div>
@@ -1185,29 +1162,29 @@
               alt="Ford"
               style="height: 42px"
           /></a>
-          <p style="margin-top: 8px"><b style="color: #fff">Go Further</b></p>
+          <p style="margin-top: 8px"><b style="color: #fff">ទៅមុខកាន់តែឆ្ងាយ</b></p>
         </div>
         <div>
-          <h5>Quick Links</h5>
+          <h5>តំណរហ័ស</h5>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#diagnosis">Diagnosis</a></li>
-            <li><a href="#maintenance">Maintenance</a></li>
-            <li><a href="#service">Service Centers</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#">ទំព័រដើម</a></li>
+            <li><a href="#diagnosis">វិនិច្ឆ័យ</a></li>
+            <li><a href="#maintenance">ការថែទាំ</a></li>
+            <li><a href="#service">មជ្ឈមណ្ឌលសេវាកម្ម</a></li>
+            <li><a href="#about">អំពីយើង</a></li>
           </ul>
         </div>
         <div>
-          <h5>Support</h5>
+          <h5>ជំនួយ</h5>
           <ul>
-            <li><a href="#">FAQ</a></li>
-            <li><a href="#">Contact Us</a></li>
-            <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">សំណួរញឹកញាប់</a></li>
+            <li><a href="#">ទាក់ទងយើង</a></li>
+            <li><a href="#">លក្ខខណ្ឌប្រើប្រាស់</a></li>
+            <li><a href="#">គោលការណ៍ឯកជនភាព</a></li>
           </ul>
         </div>
         <div>
-          <h5>Follow Us</h5>
+          <h5>តាមដានយើង</h5>
           <div class="social">
             <span>f</span><span>&#9654;</span><span>&#10148;</span
             ><span>in</span>
@@ -1215,12 +1192,12 @@
         </div>
         <div>
           <h5>RMA CAMBODIA</h5>
-          <p>Ford Cambodia is proudly distributed by RMA (Cambodia) PLC.</p>
+          <p>Ford Cambodia ត្រូវបានចែកចាយដោយមោទនភាពដោយក្រុមហ៊ុន RMA (Cambodia) PLC។</p>
         </div>
       </div>
       <div class="wrap">
         <p class="copy" style="grid-column: 1/-1">
-          &copy; 2026 Ford Cambodia. All rights reserved.
+          &copy; 2026 Ford Cambodia។ រក្សាសិទ្ធិគ្រប់យ៉ាង។
         </p>
       </div>
     </footer>
@@ -1250,10 +1227,10 @@
           };
           box.hidden = false;
           if (!body.symptoms) {
-            box.innerHTML = "<p>Please describe at least one symptom.</p>";
+            box.innerHTML = "<p>សូមពិពណ៌នារោគសញ្ញាយ៉ាងហោចណាស់មួយ។</p>";
             return;
           }
-          box.innerHTML = "<p>Analyzing\u2026</p>";
+          box.innerHTML = "<p>កំពុងវិភាគ\u2026</p>";
           try {
             var r = await fetch("/api/predict", {
               method: "POST",
@@ -1271,14 +1248,14 @@
                 esc(
                   d.error ||
                     d.note ||
-                    "No matching causes found. Try words like: clicking, dashboard, headlights, grinding.",
+                    "រកមិនឃើញមូលហេតុដែលត្រូវគ្នាទេ។ សូមសាកល្បងពាក្យដូចជា៖ clicking, dashboard, headlights, grinding។",
                 ) +
                 "</p>";
               return;
             }
 
             box.innerHTML =
-              "<h3>Most likely causes</h3>" +
+              "<h3>មូលហេតុដែលទំនងបំផុត</h3>" +
               d.predictions
                 .map(function (p) {
                   var pct = Math.round(p.confidence * 100);
@@ -1295,12 +1272,12 @@
                   );
                 })
                 .join("") +
-              '<span class="note">Predicted by a machine learning model. Confirm with a qualified technician.</span>';
+              '<span class="note">ទស្សន៍ទាយដោយម៉ូដែល expert system។ សូមបញ្ជាក់ជាមួយជាងជំនាញ។</span>';
           } catch (err) {
             box.innerHTML =
-              "<p>Could not get a prediction (" +
+              "<p>មិនអាចទទួលការទស្សន៍ទាយបានទេ (" +
               esc(err.message) +
-              "). Make sure the app is running and the /api/predict route is registered.</p>";
+              ")។ សូមប្រាកដថាកម្មវិធីកំពុងដំណើរការ ហើយ route /api/predict ត្រូវបានចុះឈ្មោះ។</p>";
           }
         });
     </script>
@@ -1395,10 +1372,10 @@
         var out = document.getElementById("nearest");
         document.getElementById("findBtn").addEventListener("click", function () {
           if (!navigator.geolocation) {
-            out.textContent = "Location is not supported by this browser.";
+            out.textContent = "កម្មវិធីរុករកនេះមិនគាំទ្រការកំណត់ទីតាំងទេ។";
             return;
           }
-          out.textContent = "Finding your location...";
+          out.textContent = "កំពុងស្វែងរកទីតាំងរបស់អ្នក...";
           navigator.geolocation.getCurrentPosition(
             function (pos) {
               var la = pos.coords.latitude, ln = pos.coords.longitude;
@@ -1407,7 +1384,7 @@
                 .sort(function (a, b) { return a.d - b.d; })
                 .slice(0, 3);
 
-              out.textContent = "Calculating driving distance...";
+              out.textContent = "កំពុងគណនាចម្ងាយបើកបរ...";
               Promise.all(
                 top.map(function (c) {
                   var url =
@@ -1434,14 +1411,14 @@
                       encodeURIComponent(c.name + " " + c.addr);
                     var dist =
                       c.road != null
-                        ? c.road.toFixed(1) + " km by road" + (c.mins ? " (~" + c.mins + " min)" : "")
-                        : c.d.toFixed(1) + " km straight line";
+                        ? c.road.toFixed(1) + " គ.ម. តាមផ្លូវ" + (c.mins ? " (~" + c.mins + " នាទី)" : "")
+                        : c.d.toFixed(1) + " គ.ម. តាមបន្ទាត់ត្រង់";
                     return (
                       '<div class="bar"><div class="row"><b>' +
-                      (i === 0 ? "Nearest: " : "") + esc(c.name) +
+                      (i === 0 ? "ជិតបំផុត៖ " : "") + esc(c.name) +
                       "</b><span>" + dist + "</span></div><small>" + esc(c.addr) +
                       '</small><a class="btn ghost" style="margin-top:6px" target="_blank" rel="noopener" href="' +
-                      link + '">Get directions</a></div>'
+                      link + '">មើលផ្លូវ</a></div>'
                     );
                   })
                   .join("");
@@ -1449,7 +1426,7 @@
             },
             function () {
               out.innerHTML =
-                'Location was blocked. <a href="https://www.google.com/maps/search/Ford+service+center+Cambodia" target="_blank" rel="noopener">Search on Google Maps</a>.';
+                'ការចូលប្រើទីតាំងត្រូវបានបដិសេធ។ <a href="https://www.google.com/maps/search/Ford+service+center+Cambodia" target="_blank" rel="noopener">ស្វែងរកនៅលើ Google Maps</a>.';
             },
             { timeout: 10000 },
           );

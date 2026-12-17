@@ -10,14 +10,24 @@ bp = Blueprint("facts", __name__)
 
 
 def _form_fact(fid):
-    tags = [t.strip() for t in (request.form.get("tags") or "").split(",") if t.strip()]
+    tags = [t.strip().strip("\"'") for t in (request.form.get("tags") or "").split(",") if t.strip()]
     return {
         "id": fid,
         "description": (request.form.get("description") or "").strip(),
         "value": request.form.get("value") == "on",
-        "tags": tags,
+        "tags": [t for t in tags if t],
         "category": request.form.get("category", "uncategorized"),
     }
+
+
+def _categories():
+    cats = {f.get("category") for f in facts_repo.get_all() if f.get("category")}
+    cats.add("uncategorized")
+    return sorted(cats)
+
+
+def _form(mode, fact):
+    return render_template("facts/form.html", mode=mode, fact=fact, categories=_categories())
 
 
 @bp.get("/facts")
@@ -35,16 +45,16 @@ def facts_new():
 
         if not fid:
             flash("ត្រូវការ ID", "danger")
-            return render_template("facts/form.html", mode="new", fact=item)
+            return _form("new", item)
         if facts_repo.get(fid):
             flash(f"Fact ID '{fid}' មានរួចហើយ", "danger")
-            return render_template("facts/form.html", mode="new", fact=item)
+            return _form("new", item)
 
         try:
             validate(facts_repo.get_all() + [item], facts_array_schema)
         except ValidationError as e:
             flash(f"កំហុសផ្ទៀងផ្ទាត់: {e.message}", "danger")
-            return render_template("facts/form.html", mode="new", fact=item)
+            return _form("new", item)
 
         facts_repo.save(item, g.current_user.id)
         audit.record("CREATE", "facts", fid, None, item)
@@ -52,7 +62,7 @@ def facts_new():
         flash(f"បានបង្កើត Fact '{fid}' ជាមួយ category '{item['category']}'", "success")
         return redirect(url_for("facts.facts_list"))
 
-    return render_template("facts/form.html", mode="new", fact=None)
+    return _form("new", None)
 
 
 @bp.route("/facts/<fid>/edit", methods=["GET", "POST"])
@@ -69,15 +79,16 @@ def facts_edit(fid):
             validate([updated if f["id"] == fid else f for f in facts_repo.get_all()], facts_array_schema)
         except ValidationError as e:
             flash(f"កំហុសផ្ទៀងផ្ទាត់: {e.message}", "danger")
-            return render_template("facts/form.html", mode="edit", fact=updated)
+            return _form("edit", updated)
 
         facts_repo.save(updated, g.current_user.id)
         audit.record("UPDATE", "facts", fid, fact, updated)
-        taxonomy_service.sync_fact_category(fid, updated["category"], g.current_user.id)
+        if updated["category"] != fact.get("category"):
+            taxonomy_service.sync_fact_category(fid, updated["category"], g.current_user.id)
         flash(f"បានធ្វើបច្ចុប្បន្នភាព Fact '{fid}' ជាមួយ category '{updated['category']}'", "success")
         return redirect(url_for("facts.facts_list"))
 
-    return render_template("facts/form.html", mode="edit", fact=fact)
+    return _form("edit", fact)
 
 
 @bp.post("/facts/<fid>/delete")

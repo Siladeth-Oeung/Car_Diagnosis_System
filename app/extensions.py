@@ -1,4 +1,4 @@
-"""Third-party clients, created once per app."""
+
 from flask import Flask, current_app
 from pymongo import MongoClient
 

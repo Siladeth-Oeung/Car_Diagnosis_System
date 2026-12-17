@@ -1,7 +1,4 @@
-"""Load data/seed/*.json into MongoDB.   python -m scripts.seed_db [--force]
 
-Default: only inserts what is missing. --force overwrites existing facts/rules/taxonomy.
-"""
 import argparse
 import json
 from pathlib import Path

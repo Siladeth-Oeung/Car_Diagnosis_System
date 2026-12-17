@@ -1,7 +1,7 @@
 [
   {
     "id": "f1",
-    "description": "Engine is a 2.0L bi-turbo diesel (EcoBlue)",
+    "description": "ម៉ាស៊ីនជាប្រភេទម៉ាស៊ូត 2.0L ប៊ីទឺបូ (EcoBlue)",
     "value": true,
     "tags": [
       "spec",
@@ -14,7 +14,7 @@
   },
   {
     "id": "f2",
-    "description": "Output is about 207-210 PS and 500 Nm of torque (figure varies by market)",
+    "description": "កម្លាំងប្រហែល 207-210 PS និងកម្លាំងបង្វិល 500 Nm (តួលេខអាចខុសគ្នាតាមទីផ្សារ)",
     "value": true,
     "tags": [
       "spec",
@@ -27,7 +27,7 @@
   },
   {
     "id": "f3",
-    "description": "Transmission is a 10-speed automatic",
+    "description": "ប្រអប់លេខជាប្រភេទស្វ័យប្រវត្តិ 10 លេខ",
     "value": true,
     "tags": [
       "spec",
@@ -39,7 +39,7 @@
   },
   {
     "id": "f4",
-    "description": "Drivetrain is full-time 4WD",
+    "description": "ប្រព័ន្ធបញ្ជូនកម្លាំងជា 4WD ពេញម៉ោង",
     "value": true,
     "tags": [
       "spec",
@@ -51,7 +51,7 @@
   },
   {
     "id": "f5",
-    "description": "Front and rear locking differentials are fitted",
+    "description": "បំពាក់ឌីផេរ៉ង់ស្យែលចាក់សោទាំងខាងមុខ និងខាងក្រោយ",
     "value": true,
     "tags": [
       "spec",
@@ -64,7 +64,7 @@
   },
   {
     "id": "f6",
-    "description": "Suspension uses FOX Live Valve shocks",
+    "description": "ប្រព័ន្ធស៊ុបជាប្រើអាមទីស្ស័រ FOX Live Valve",
     "value": true,
     "tags": [
       "spec",
@@ -77,7 +77,7 @@
   },
   {
     "id": "f7",
-    "description": "Selectable drive modes are available, including Baja",
+    "description": "មានរបៀបបើកបរជ្រើសរើសបាន រួមទាំងរបៀប Baja",
     "value": true,
     "tags": [
       "spec",
@@ -90,7 +90,7 @@
   },
   {
     "id": "f8",
-    "description": "Listed fuel consumption is 10.2 L/100km (New Zealand listing rating)",
+    "description": "ការប្រើប្រាស់ឥន្ធនៈតាមបញ្ជី 10.2 L/100km (តាមការវាយតម្លៃក្នុងបញ្ជីនូវែលសេឡង់)",
     "value": true,
     "tags": [
       "spec",
@@ -103,7 +103,7 @@
   },
   {
     "id": "f9",
-    "description": "Listed CO2 emissions are 268 g/km (New Zealand listing rating)",
+    "description": "ការបញ្ចេញ CO2 តាមបញ្ជី 268 g/km (តាមការវាយតម្លៃក្នុងបញ្ជីនូវែលសេឡង់)",
     "value": true,
     "tags": [
       "spec",
@@ -116,7 +116,7 @@
   },
   {
     "id": "f10",
-    "description": "Price in Malaysia starts from RM248,888",
+    "description": "តម្លៃនៅម៉ាឡេស៊ីចាប់ពី RM248,888",
     "value": true,
     "tags": [
       "pricing",
@@ -128,7 +128,7 @@
   },
   {
     "id": "f11",
-    "description": "Dealer asking price in New Zealand is NZ$86,990 excluding on-road costs",
+    "description": "តម្លៃលក់របស់អ្នកចែកចាយនៅនូវែលសេឡង់គឺ NZ$86,990 មិនរួមការចំណាយលើផ្លូវ",
     "value": true,
     "tags": [
       "pricing",
@@ -140,7 +140,7 @@
   },
   {
     "id": "f12",
-    "description": "The 2.0L bi-turbo diesel is being discontinued globally in 2026",
+    "description": "ម៉ាស៊ីនម៉ាស៊ូត 2.0L ប៊ីទឺបូ នឹងឈប់ផលិតទូទាំងពិភពលោកក្នុងឆ្នាំ 2026",
     "value": true,
     "tags": [
       "production",
@@ -152,7 +152,7 @@
   },
   {
     "id": "f13",
-    "description": "Remaining new units are end-of-line stock that will sell until inventory runs out",
+    "description": "រថយន្តថ្មីដែលនៅសល់ជាស្តុកចុងផលិត ហើយនឹងលក់រហូតដល់អស់ស្តុក",
     "value": true,
     "tags": [
       "production",
@@ -164,7 +164,7 @@
   },
   {
     "id": "f14",
-    "description": "A 3.0L twin-turbo V6 EcoBoost petrol Raptor is offered in some markets alongside or instead of the diesel",
+    "description": "ម៉ាស៊ីនសាំង 3.0L ទ្វីនទឺបូ V6 EcoBoost សម្រាប់ Raptor មានលក់នៅទីផ្សារមួយចំនួន ជាមួយ ឬជំនួសម៉ាស៊ីនម៉ាស៊ូត",
     "value": true,
     "tags": [
       "alternative",
@@ -177,7 +177,7 @@
   },
   {
     "id": "f15",
-    "description": "The 2.0L bi-turbo diesel remains in new global production",
+    "description": "ម៉ាស៊ីនម៉ាស៊ូត 2.0L ប៊ីទឺបូ នៅតែស្ថិតក្នុងការផលិតថ្មីទូទាំងពិភពលោក",
     "value": false,
     "tags": [
       "production",
@@ -188,7 +188,7 @@
   },
   {
     "id": "f16",
-    "description": "Engine displacement is 1,996 cc with 4 cylinders and 16 valves",
+    "description": "ទំហំម៉ាស៊ីន 1,996 cc មាន 4 ស៊ីឡាំង និង 16 វ៉ាល់",
     "value": true,
     "tags": [
       "spec",
@@ -200,7 +200,7 @@
   },
   {
     "id": "f17",
-    "description": "Peak output is 207 hp at 3,750 rpm and 500 Nm at 1,750 rpm (Philippines spec)",
+    "description": "កម្លាំងអតិបរមា 207 hp ត្រង់ 3,750 rpm និង 500 Nm ត្រង់ 1,750 rpm (ម៉ូដែលហ្វីលីពីន)",
     "value": true,
     "tags": [
       "spec",
@@ -214,7 +214,7 @@
   },
   {
     "id": "f18",
-    "description": "Engine is shared with the Ranger Wildtrak 2.0 bi-turbo (same power and torque)",
+    "description": "ម៉ាស៊ីនប្រើរួមជាមួយ Ranger Wildtrak 2.0 ប៊ីទឺបូ (កម្លាំង និងកម្លាំងបង្វិលដូចគ្នា)",
     "value": true,
     "tags": [
       "spec",
@@ -226,7 +226,7 @@
   },
   {
     "id": "f19",
-    "description": "Gear selection uses an electronic shifter (e-shifter) on the 10-speed automatic",
+    "description": "ការជ្រើសរើសលេខប្រើដងប្តូរលេខអេឡិចត្រូនិច (e-shifter) លើប្រអប់លេខស្វ័យប្រវត្តិ 10 លេខ",
     "value": true,
     "tags": [
       "spec",
@@ -238,7 +238,7 @@
   },
   {
     "id": "f20",
-    "description": "Overall length is 5,381 mm, width 2,028 mm and height 1,922 mm",
+    "description": "ប្រវែងសរុប 5,381 mm ទទឹង 2,028 mm និងកម្ពស់ 1,922 mm",
     "value": true,
     "tags": [
       "spec",
@@ -250,7 +250,7 @@
   },
   {
     "id": "f21",
-    "description": "Wheelbase is 3,270 mm",
+    "description": "ចម្ងាយអ័ក្សកង់ 3,270 mm",
     "value": true,
     "tags": [
       "spec",
@@ -262,7 +262,7 @@
   },
   {
     "id": "f22",
-    "description": "Ground clearance is 272 mm",
+    "description": "ចម្ងាយពីដីដល់ពោះរថយន្ត 272 mm",
     "value": true,
     "tags": [
       "spec",
@@ -275,7 +275,7 @@
   },
   {
     "id": "f23",
-    "description": "Turning circle is 13 m",
+    "description": "កាំបត់តូចបំផុត 13 m",
     "value": true,
     "tags": [
       "spec",
@@ -287,7 +287,7 @@
   },
   {
     "id": "f24",
-    "description": "Fuel tank capacity is 80 L",
+    "description": "សមត្ថភាពធុងប្រេង 80 L",
     "value": true,
     "tags": [
       "spec",
@@ -299,7 +299,7 @@
   },
   {
     "id": "f25",
-    "description": "Emissions standard is Euro 4 (Philippines spec)",
+    "description": "ស្តង់ដារការបញ្ចេញឧស្ម័នគឺ Euro 4 (ម៉ូដែលហ្វីលីពីន)",
     "value": true,
     "tags": [
       "spec",
@@ -312,7 +312,7 @@
   },
   {
     "id": "f26",
-    "description": "Body is a 4-door double cab with 5 seats",
+    "description": "តួរថយន្តជាប្រភេទកាប៊ីនទ្វេ 4 ទ្វារ មាន 5 កៅអី",
     "value": true,
     "tags": [
       "spec",
@@ -324,7 +324,7 @@
   },
   {
     "id": "f27",
-    "description": "Payload is 652 kg (Philippines listing; differs by market)",
+    "description": "សមត្ថភាពផ្ទុក 652 kg (តាមបញ្ជីហ្វីលីពីន ខុសគ្នាតាមទីផ្សារ)",
     "value": true,
     "tags": [
       "spec",
@@ -337,7 +337,7 @@
   },
   {
     "id": "f28",
-    "description": "Raptor braked towing capacity is 2,500 kg (Australian spec, which sells the V6)",
+    "description": "សមត្ថភាពអូសដោយមានហ្វ្រាំងរបស់ Raptor គឺ 2,500 kg (តាមម៉ូដែលអូស្ត្រាលី ដែលលក់ម៉ាស៊ីន V6)",
     "value": true,
     "tags": [
       "spec",
@@ -350,7 +350,7 @@
   },
   {
     "id": "f29",
-    "description": "Raptor claimed wading depth is 850 mm",
+    "description": "ជម្រៅទឹកដែលអាចឆ្លងកាត់បានតាមការប្រកាសគឺ 850 mm",
     "value": true,
     "tags": [
       "spec",
@@ -363,7 +363,7 @@
   },
   {
     "id": "f30",
-    "description": "Price in the Philippines is PHP 2,665,000 for the Code Orange 2.0 bi-turbo",
+    "description": "តម្លៃនៅហ្វីលីពីនគឺ PHP 2,665,000 សម្រាប់ Code Orange 2.0 ប៊ីទឺបូ",
     "value": true,
     "tags": [
       "pricing",

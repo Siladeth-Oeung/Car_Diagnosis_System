@@ -1,13 +1,4 @@
-"""Move your old flat templates/ into feature folders and fix endpoint names.
 
-    python -m scripts.restructure_templates OLD_TEMPLATES_DIR --dry-run
-    python -m scripts.restructure_templates OLD_TEMPLATES_DIR
-
-* url_for('facts_list')            -> url_for('facts.facts_list')
-* request.endpoint == 'facts_list' -> request.endpoint == 'facts.facts_list'
-* files are copied to app/templates/<feature>/..., your old folder is left untouched
-* login/register/profile are NOT copied: the new Clerk versions replace them
-"""
 import argparse
 import re
 import shutil

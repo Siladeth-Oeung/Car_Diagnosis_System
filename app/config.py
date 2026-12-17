@@ -1,4 +1,4 @@
-"""Central configuration. Everything comes from environment variables / .env."""
+
 import base64
 import os
 

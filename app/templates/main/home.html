@@ -13,6 +13,10 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+  rel="stylesheet"
+/>
     <style>
       :root {
         --navy: #061b52;
@@ -352,39 +356,94 @@
       .note {
         margin-top: 8px;
       }
-      .mlsec {
-        padding: 10px 0 30px;
-      }
-      .pipe {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-      }
-      .pipe div {
-        background: #fff;
-        border-radius: 12px;
-        padding: 16px;
-        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .pipe b {
-        display: block;
-        color: var(--navy2);
-        font-size: 15px;
-        margin-bottom: 4px;
-      }
-      @media (max-width: 960px) {
-        .pipe {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      @media (max-width: 560px) {
-        .pipe {
-          grid-template-columns: 1fr;
-        }
-      }
+      /* Expert System process */
+.mlsec {
+  padding: 35px 0 28px;
+}
 
+.mlsec .wrap {
+  max-width: 1440px;
+}
+
+.mlsec h2.title {
+  text-align: center;
+  color: var(--navy2);
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.mlsec .sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.pipe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pipe > div {
+  background: #fff;
+  border-radius: 17px;
+  padding: 22px;
+  min-height: 155px;
+  box-shadow: 0 5px 18px rgba(6, 27, 82, 0.07);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pipe > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(6, 27, 82, 0.12);
+}
+
+.pipe b {
+  display: block;
+  color: var(--navy2);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.mlsec .note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 18px;
+  line-height: 1.8;
+}
+
+@media (max-width: 960px) {
+  .pipe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .mlsec {
+    padding: 28px 0 20px;
+  }
+
+  .mlsec h2.title {
+    font-size: 22px;
+  }
+
+  .pipe {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pipe > div {
+    min-height: auto;
+    padding: 20px;
+  }
+}
       /* features */
       .features {
         padding: 46px 0 36px;
@@ -684,6 +743,20 @@
       footer a:hover {
         color: #fff;
       }
+            footer li a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      footer li a i {
+        color: #5aa2ff;
+        font-size: 14px;
+        width: 16px;
+        text-align: center;
+      }
+      footer li a:hover i {
+        color: #fff;
+      }
       .copy {
         text-align: right;
         margin-top: 26px;
@@ -694,13 +767,20 @@
         display: flex;
         gap: 10px;
       }
-      .social span {
+            .social a {
         width: 36px;
         height: 36px;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.12);
         display: grid;
         place-items: center;
+        font-size: 16px;
+        color: #cfe0ff;
+        transition: background 0.2s, color 0.2s;
+      }
+      .social a:hover {
+        background: var(--blue);
+        color: #fff;
       }
 
       @media (max-width: 960px) {
@@ -822,6 +902,57 @@
       .quick .thumb img {
         transition: opacity 0.15s ease;
       }
+            /* nav spacing for Khmer */
+      .links {
+        gap: 10px;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .links > a,
+      .links .dropdown > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 8px;
+      }
+      .links a.active {
+        padding: 8px 14px;
+      }
+      .links a:not(.active):hover {
+        background: var(--sky);
+        color: var(--blue);
+      }
+      .links i.bi {
+        font-size: 16px;
+        line-height: 1;
+        flex: none;
+      }
+      .dropdown-menu {
+        min-width: 240px;
+        padding: 10px;
+        border-radius: 12px;
+        margin-top: 4px;
+      }
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        line-height: 1.7;
+        white-space: nowrap;
+      }
+      .dropdown-menu a:hover {
+        background: var(--sky);
+      }
+      .dropdown-menu a i {
+        color: var(--blue);
+        font-size: 16px;
+        width: 18px;
+        text-align: center;
+        flex: none;
+      }
     </style>
   </head>
   <body>
@@ -841,19 +972,19 @@
           &#9776;
         </button>
         <div class="links">
-          <a class="active" href="{{ url_for('main.home') }}">&#8962; ទំព័រដើម</a>
-          <div class="dropdown">
-            <a href="{{ url_for('inference.infer') }}">វិនិច្ឆ័យ &#9662;</a>
-            <div class="dropdown-menu">
-              <a href="#diagnosis">វិនិច្ឆ័យរហ័ស</a>
-              <a href="{{ url_for('inference.infer') }}">វិនិច្ឆ័យពេញលេញ</a>
-              <a href="{{ url_for('history.history_list') }}">ប្រវត្តិ</a>
-            </div>
-          </div>
-          <a href="#maintenance">ការថែទាំ</a>
-          <a href="#service">មជ្ឈមណ្ឌលសេវាកម្ម</a>
-          <a href="#about">អំពីយើង</a>
-        </div>
+  <a class="active" href="{{ url_for('main.home') }}"><i class="bi bi-house-door-fill"></i>ទំព័រដើម</a>
+  <div class="dropdown">
+    <a href="{{ url_for('inference.infer') }}"><i class="bi bi-lightning-charge-fill"></i>វិនិច្ឆ័យ <i class="bi bi-chevron-down caret"></i></a>
+    <div class="dropdown-menu">
+      <a href="#diagnosis"><i class="bi bi-speedometer2"></i>វិនិច្ឆ័យរហ័ស</a>
+      <a href="{{ url_for('inference.infer') }}"><i class="bi bi-sliders"></i>វិនិច្ឆ័យពេញលេញ</a>
+      <a href="{{ url_for('history.history_list') }}"><i class="bi bi-clock-history"></i>ប្រវត្តិ</a>
+    </div>
+  </div>
+  <a href="#maintenance"><i class="bi bi-tools"></i>ការថែទាំ</a>
+  <a href="#locator"><i class="bi bi-geo-alt-fill"></i>មជ្ឈមណ្ឌលសេវាកម្ម</a>
+  <a href="#about"><i class="bi bi-info-circle-fill"></i>អំពីយើង</a>
+</div>
         <div class="nav-actions">
           <span aria-label="ស្វែងរក">&#128269;</span>
 
@@ -876,7 +1007,7 @@
           <h1>ប្រព័ន្ធវិនិច្ឆ័យរថយន្ត<br />ដោយ Expert System</h1>
           <h3>បើកបរកាន់តែឆ្លាតវៃ ជាមួយ <b>Expert System</b></h3>
           <p>
-            ម៉ូដែលរបស់យើងរៀនពីករណីជួសជុលកន្លងមក ដើម្បីទស្សន៍ទាយមូលហេតុដែលទំនងជាបង្កបញ្ហារថយន្តរបស់អ្នក និងបង្ហាញពីកម្រិតទំនុកចិត្ត។
+            ប្រព័ន្ធរបស់យើងប្រើច្បាប់ដែលបង្កើតដោយអ្នកជំនាញ ដើម្បីរកមូលហេតុដែលទំនងបំផុត និងបង្ហាញកម្រិតទំនុកចិត្តនៃលទ្ធផល។
           </p>
           <div class="cta">
             <a class="btn" href="{{ url_for('inference.infer') }}"
@@ -954,7 +1085,7 @@
             <div>
               <h4>វិនិច្ឆ័យរថយន្តដោយ ES</h4>
               <p>
-                ទស្សន៍ទាយកំហូចដែលអាចកើតមានពីរោគសញ្ញា ដោយប្រើម៉ូដែលដែលបានបង្វឹករួច។
+                រកមូលហេតុដែលអាចកើតមានពីការសង្កេតរបស់អ្នក ដោយប្រើច្បាប់របស់អ្នកជំនាញ។
               </p>
               <a href="{{ url_for('inference.infer') }}">ស្វែងយល់បន្ថែម &rarr;</a>
             </div>
@@ -990,30 +1121,52 @@
     </section>
 
     <section class="mlsec" id="ml">
-      <div class="wrap">
-        <h2 class="title">របៀបដែលម៉ូដែល Expert System ដំណើរការ</h2>
-        <p class="sub">
-          វារៀនពីលំនាំនៃករណីជួសជុលពិតប្រាកដ ជាជាងធ្វើតាមតែច្បាប់ដែលកំណត់ទុកជាមុន។
-        </p>
-        <div class="pipe">
-          <div>
-            <b>1. ប្រមូលករណី</b>រោគសញ្ញា និងកំហូចដែលបានបញ្ជាក់ពីការជួសជុលកន្លងមក។
-          </div>
-          <div>
-            <b>2. ទាញយកលក្ខណៈពិសេស</b>ពាក្យរបស់អ្នកត្រូវបានបំប្លែងជាលេខ (TF-IDF) ដែលម៉ូដែលអាចប្រៀបធៀបបាន។
-          </div>
-          <div>
-            <b>3. បង្វឹកម៉ូដែលចាត់ថ្នាក់</b>Logistic Regression រៀនថាពាក្យណាបង្ហាញពីកំហូចណា។
-          </div>
-          <div>
-            <b>4. ទស្សន៍ទាយជាមួយកម្រិតទំនុកចិត្ត</b>អ្នកទទួលបានមូលហេតុចម្បងៗ ព្រមទាំងប្រូបាបនៃមូលហេតុនីមួយៗ។
-          </div>
-        </div>
-        <p class="note" style="text-align: center">
-          កម្រិតទំនុកចិត្តគឺជាការប៉ាន់ស្មានរបស់ម៉ូដែល មិនមែនជាការធានាទេ។ សូមបញ្ជាក់ជាមួយជាងជំនាញជានិច្ច។
-        </p>
+  <div class="wrap">
+
+    <h2 class="title">
+      របៀបដែលម៉ូដែល Expert System ដំណើរការ
+    </h2>
+
+    <p class="sub">
+      ប្រព័ន្ធធ្វើតាមច្បាប់ដែលអ្នកជំនាញសរសេរ
+      ដូច្នេះរាល់ចម្លើយអាចពន្យល់បាន។
+    </p>
+
+    <div class="pipe">
+
+      <div>
+        <b>1. កត់ត្រាការសង្កេត</b>
+        អ្នកប្រាប់ប្រព័ន្ធពីអ្វីដែលអ្នកឃើញ
+        ជាមួយកម្រិតទំនុកចិត្តពី 0 ដល់ 1។
       </div>
-    </section>
+
+      <div>
+        <b>2. ផ្គូផ្គងច្បាប់</b>
+        ច្បាប់នីមួយៗមានលក្ខខណ្ឌ (បើ)
+        និងសេចក្តីសន្និដ្ឋាន (បន្ទាប់មក)។
+      </div>
+
+      <div>
+        <b>3. គណនាកម្រិតទំនុកចិត្ត</b>
+        ពិន្ទុរបស់ច្បាប់អាស្រ័យលើការសង្កេតខ្សោយបំផុត
+        និងកម្រិតទំនុកចិត្តរបស់ច្បាប់។
+      </div>
+
+      <div>
+        <b>4. ពន្យល់លទ្ធផល</b>
+        អ្នកទទួលបានមូលហេតុ ច្បាប់ដែលដំណើរការ
+        និងអនុសាសន៍។
+      </div>
+
+    </div>
+
+    <p class="note">
+      កម្រិតទំនុកចិត្តគឺជាការប៉ាន់ស្មានរបស់ម៉ូដែល មិនមែនជាការធានាទេ។
+      សូមបញ្ជាក់ជាមួយជាងជំនាញជានិច្ច។
+    </p>
+
+  </div>
+</section>
 
     <section class="why" id="about">
       <div class="wrap">
@@ -1167,29 +1320,31 @@
         <div>
           <h5>តំណរហ័ស</h5>
           <ul>
-            <li><a href="#">ទំព័រដើម</a></li>
-            <li><a href="#diagnosis">វិនិច្ឆ័យ</a></li>
-            <li><a href="#maintenance">ការថែទាំ</a></li>
-            <li><a href="#service">មជ្ឈមណ្ឌលសេវាកម្ម</a></li>
-            <li><a href="#about">អំពីយើង</a></li>
-          </ul>
+  <li><a href="{{ url_for('main.home') }}"><i class="bi bi-house-door-fill"></i>ទំព័រដើម</a></li>
+  <li><a href="#diagnosis"><i class="bi bi-lightning-charge-fill"></i>វិនិច្ឆ័យ</a></li>
+  <li><a href="#maintenance"><i class="bi bi-tools"></i>ការថែទាំ</a></li>
+  <li><a href="#locator"><i class="bi bi-geo-alt-fill"></i>មជ្ឈមណ្ឌលសេវាកម្ម</a></li>
+  <li><a href="#about"><i class="bi bi-info-circle-fill"></i>អំពីយើង</a></li>
+</ul>
         </div>
         <div>
           <h5>ជំនួយ</h5>
           <ul>
-            <li><a href="#">សំណួរញឹកញាប់</a></li>
-            <li><a href="#">ទាក់ទងយើង</a></li>
-            <li><a href="#">លក្ខខណ្ឌប្រើប្រាស់</a></li>
-            <li><a href="#">គោលការណ៍ឯកជនភាព</a></li>
-          </ul>
+  <li><a href="#"><i class="bi bi-question-circle-fill"></i>សំណួរញឹកញាប់</a></li>
+  <li><a href="#"><i class="bi bi-envelope-fill"></i>ទាក់ទងយើង</a></li>
+  <li><a href="#"><i class="bi bi-file-earmark-text-fill"></i>លក្ខខណ្ឌប្រើប្រាស់</a></li>
+  <li><a href="#"><i class="bi bi-shield-lock-fill"></i>គោលការណ៍ឯកជនភាព</a></li>
+</ul>
         </div>
-        <div>
-          <h5>តាមដានយើង</h5>
-          <div class="social">
-            <span>f</span><span>&#9654;</span><span>&#10148;</span
-            ><span>in</span>
-          </div>
-        </div>
+       <div>
+  <h5>តាមដានយើង</h5>
+  <div class="social">
+    <a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+    <a href="https://www.youtube.com/@YOUR-CHANNEL" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+    <a href="https://t.me/YOUR-CHANNEL" target="_blank" rel="noopener" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+    <a href="https://www.linkedin.com/company/YOUR-COMPANY" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+  </div>
+</div>
         <div>
           <h5>RMA CAMBODIA</h5>
           <p>Ford Cambodia ត្រូវបានចែកចាយដោយមោទនភាពដោយក្រុមហ៊ុន RMA (Cambodia) PLC។</p>
@@ -1401,28 +1556,27 @@
                     .catch(function () { c.road = null; return c; });
                 }),
               ).then(function (list) {
-                list.sort(function (a, b) {
-                  return (a.road == null ? a.d : a.road) - (b.road == null ? b.d : b.road);
-                });
-                out.innerHTML = list
-                  .map(function (c, i) {
-                    var link =
-                      "https://www.google.com/maps/dir/?api=1&destination=" +
-                      encodeURIComponent(c.name + " " + c.addr);
-                    var dist =
-                      c.road != null
-                        ? c.road.toFixed(1) + " គ.ម. តាមផ្លូវ" + (c.mins ? " (~" + c.mins + " នាទី)" : "")
-                        : c.d.toFixed(1) + " គ.ម. តាមបន្ទាត់ត្រង់";
-                    return (
-                      '<div class="bar"><div class="row"><b>' +
-                      (i === 0 ? "ជិតបំផុត៖ " : "") + esc(c.name) +
-                      "</b><span>" + dist + "</span></div><small>" + esc(c.addr) +
-                      '</small><a class="btn ghost" style="margin-top:6px" target="_blank" rel="noopener" href="' +
-                      link + '">មើលផ្លូវ</a></div>'
-                    );
-                  })
-                  .join("");
-              });
+  list.sort(function (a, b) {
+    return (a.road == null ? a.d : a.road) - (b.road == null ? b.d : b.road);
+  });
+  out.innerHTML = list
+    .slice(0, 3)
+    .map(function (c, i) {
+      var link =
+    "https://www.google.com/maps/dir/?api=1" +
+    "&origin=" + encodeURIComponent(la + "," + ln) +
+    "&destination=" + encodeURIComponent(c.lat + "," + c.lng) +
+    "&travelmode=driving";
+      return (
+        '<div class="bar"><div class="row"><b>' +
+        (i === 0 ? "ជិតបំផុត៖ " : "") + esc(c.name) +
+        "</b></div><small>" + esc(c.addr) + "</small>" +
+        '<a class="btn ghost" style="margin-top:6px" target="_blank" rel="noopener" href="' +
+        link + '">មើលផ្លូវ</a></div>'
+      );
+    })
+    .join("");
+});
             },
             function () {
               out.innerHTML =

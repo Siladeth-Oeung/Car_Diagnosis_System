@@ -1,5 +1,6 @@
 from flask import Blueprint, g, jsonify, redirect, render_template, url_for
-
+from pathlib import Path
+from flask import current_app, render_template
 from app.auth import login_required
 from app.db.repositories import facts_repo, rules_repo, taxonomy_repo
 from app.services import taxonomy_service
@@ -26,7 +27,17 @@ def dashboard():
 
 @bp.get("/readme")
 def readme():
-    return render_template("main/readme.html")
+    readme_path = Path(current_app.root_path).parent / "README.md"
+
+    if not readme_path.exists():
+        return "README.md not found", 404
+
+    content = readme_path.read_text(encoding="utf-8")
+
+    return render_template(
+        "main/readme.html",
+        readme_content=content
+    )
 
 
 @bp.get("/debug")

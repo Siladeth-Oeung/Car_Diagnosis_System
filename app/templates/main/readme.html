@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4>ឯកសារណែនាំប្រព័ន្ធ</h4>
+        </div>
+
+        <div class="card-body">
+            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ readme_content }}</pre>
+        </div>
+    </div>
+</div>
+{% endblock %}

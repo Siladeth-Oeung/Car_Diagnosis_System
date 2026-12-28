@@ -623,6 +623,22 @@
         new bootstrap.Modal(document.getElementById("loginAlertModal")).show();
       }
     </script>
+        {% if current_user.is_authenticated and request.endpoint not in ['auth.sign_in', 'auth.sign_up', 'auth.sign_out', 'auth.continue_'] %}
+      {% include 'auth/_clerk_js.html' %}
+      <script>
+        window.addEventListener("load", async function () {
+          try {
+            if (!window.Clerk) return;
+            await Clerk.load();
+            setInterval(function () {
+              if (Clerk.session) Clerk.session.getToken({ skipCache: true });
+            }, 45000);
+          } catch (e) {
+            console.error("Clerk refresh failed:", e);
+          }
+        });
+      </script>
+    {% endif %}
     {% block extra_scripts %}{% endblock %}
   </body>
 </html>

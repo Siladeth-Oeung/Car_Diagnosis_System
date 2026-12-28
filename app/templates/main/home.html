@@ -611,21 +611,62 @@
       .models small {
         color: var(--muted);
       }
-      .mgrid {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 12px;
-        margin-top: 12px;
-        background: #fff;
-        border-radius: 12px;
-        padding: 16px;
-        box-shadow: 0 4px 14px rgba(6, 27, 82, 0.08);
-      }
+      .model-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.model-track {
+    display: flex;
+    width: max-content;
+    animation: ford-scroll 30s linear infinite;
+    will-change: transform;
+}
+
+.model-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: 25px;
+    padding-right: 25px;
+}
+
+.model {
+    flex: 0 0 280px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.model img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.model:hover img {
+    transform: scale(1.08);
+}
+
+.model-slider:hover .model-track {
+    animation-play-state: paused;
+}
+
+@keyframes ford-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
       .model {
-        text-align: center;
-        font-weight: 600;
-        font-size: 14px;
-      }
+    flex: 0 0 200px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+}
       .model div {
         height: 74px;
         display: grid;
@@ -633,11 +674,12 @@
         font-size: 44px;
       }
       .model img {
-        max-width: 100%;
-        max-height: 74px;
-        border-radius: 8px;
-        object-fit: cover;
-      }
+    display: block;
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
 
       /* reviews + map */
       .two {
@@ -953,6 +995,10 @@
         text-align: center;
         flex: none;
       }
+    #heroCar,
+    #thumbCar {
+    transition: opacity 0.4s ease;
+}
     </style>
   </head>
   <body>
@@ -1054,12 +1100,12 @@
               <div>
                 <label for="veh">រថយន្តរបស់អ្នក</label>
                 <select id="veh" name="vehicle">
-                  <option value="ranger-2-black.png">Ranger Raptor 2.0L</option>
-                  <option value="ranger-2-cement.png">Ranger Raptor 2.0L</option>
-                  <option value="ranger-2-gray.png">Ranger Raptor 2.0L</option>
-                  <option value="ranger-2-aluminium.png">Ranger Raptor 2.0L</option>
-                  <option value="ranger-2.png">Ranger Raptor 2.0L</option>
-                  <option value="ranger-sport-26.png">Ranger Sport 2.0L</option>
+                  <option value="ranger-2-black.png">Ranger Sport 2027</option>
+                  <option value="ranger-2-cement.png">Ranger Sport 2027</option>
+                  <option value="ranger-2-gray.png">Ranger Sport 2027</option>
+                  <option value="ranger-2-aluminium.png">Ranger Sport 2027</option>
+                  <option value="ranger-2.png">Ranger Sport 2027</option>
+                  <option value="ranger-sport-26.png">Ranger Sport 2027</option>
                 </select>
               </div>
              <a class="btn" href="{{ url_for('inference.infer') }}">&#128269; វិភាគឥឡូវនេះ</a>
@@ -1218,68 +1264,53 @@
     </section>
 
     <section class="models">
-      <div class="wrap">
-        <h3>ម៉ូដែល Ford ពេញនិយម</h3>
-        <small>ស្វែងយល់ពីរថយន្តថ្មីៗរបស់យើង។</small>
-        <!-- Replace each remaining emoji with a model photo -->
-        <div class="mgrid">
+  <div class="wrap">
+    <h3>ម៉ូដែល Ford ពេញនិយម</h3>
+    <small>ស្វែងយល់ពីរថយន្តថ្មីៗរបស់យើង។</small>
+
+    <div class="model-slider">
+      <div class="model-track">
+
+        {% for repeat in range(2) %}
+        <div class="model-group">
+
           <div class="model">
-            <div>
-              <img
-                src="{{ url_for('static', filename='images/ranger-2-black.png') }}"
-                alt=""
-              />
-            </div>
-            Ranger Raptor 2.0L
+            <img src="{{ url_for('static', filename='images/ranger-2-black.png') }}" alt="Black Ranger">
+            <span>Ranger Sport 2027</span>
           </div>
+
           <div class="model">
-            <div>
-              <img
-                src="{{ url_for('static', filename='images/ranger-2-cement.png') }}"
-                alt=""
-              />
-            </div>
-            Ranger Raptor 2.0L
+            <img src="{{ url_for('static', filename='images/ranger-2-cement.png') }}" alt="Cement Ranger">
+            <span>Ranger Sport 2027</span>
           </div>
+
           <div class="model">
-            <div>
-              <img
-                src="{{ url_for('static', filename='images/ranger-2-gray.png') }}"
-                alt=""
-              />
-            </div>
-            Ranger Raptor 2.0L
+            <img src="{{ url_for('static', filename='images/ranger-2-gray.png') }}" alt="Gray Ranger">
+            <span>Ranger Sport 2027</span>
           </div>
+
           <div class="model">
-            <div>
-              <img
-                src="{{ url_for('static', filename='images/ranger-2-aluminium.png') }}"
-                alt=""
-              />
-            </div>
-            Ranger Raptor 2.0L
+            <img src="{{ url_for('static', filename='images/ranger-2-aluminium.png') }}" alt="Aluminium Ranger">
+            <span>Ranger Sport 2027</span>
           </div>
+
           <div class="model">
-            <div>
-              <img
-                src="{{ url_for('static', filename='images/ranger-2.png') }}"
-                alt=""
-              />
-            </div>
-            Ranger Raptor 2.0L
+            <img src="{{ url_for('static', filename='images/ranger-2.png') }}" alt="Ranger Sport">
+            <span>Ranger Sport 2027</span>
           </div>
+
           <div class="model">
-            <div>
-              <img
-                src="{{ url_for('static', filename='images/ranger-sport-26.png') }}"
-                alt=""
-              />
-            </div>
-            Ranger Sport 2.0L
+            <img src="{{ url_for('static', filename='images/ranger-sport-26.png') }}" alt="Ranger Sport">
+            <span>Ranger Sport 2027</span>
           </div>
+
         </div>
+        {% endfor %}
+
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
     <section class="two">
       <div class="wrap">
@@ -1586,6 +1617,47 @@
           );
         });
       })();
+    </script>
+    <script>
+  document.addEventListener("DOMContentLoaded", function () {
+      const cars = [
+          "ranger-2-black.png",
+          "ranger-2-cement.png",
+          "ranger-2-gray.png",
+          "ranger-2-aluminium.png",
+          "ranger-2.png",
+          "ranger-sport-26.png"
+      ];
+
+      const imageBase = "{{ url_for('static', filename='images/') }}";
+
+      const heroCar = document.getElementById("heroCar");
+      const thumbCar = document.getElementById("thumbCar");
+
+      let currentCar = 0;
+
+      function changeCar() {
+          currentCar = (currentCar + 1) % cars.length;
+
+          const image = imageBase + cars[currentCar];
+
+          heroCar.style.opacity = "0";
+          thumbCar.style.opacity = "0";
+
+          setTimeout(() => {
+              heroCar.src = image;
+              thumbCar.src = image;
+
+              heroCar.onload = () => {
+                  heroCar.style.opacity = "1";
+                  thumbCar.style.opacity = "1";
+              };
+          }, 300);
+      }
+
+      setInterval(changeCar, 4000);
+  });
+
     </script>
   </body>
 </html>
